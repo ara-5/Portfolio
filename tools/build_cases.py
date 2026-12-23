@@ -27,7 +27,10 @@ REPO_FACTS = {
     "fullstack-crm": ("fullstack-crm", "2026-09", "2026-09", 17),
     "llmops": ("Production-LLMOps-Platform", "2026-09", "2026-09", 7),
     "enterprise-rag": ("Enterprise-Agentic-RAG-Platform", "2026-02", "2026-06", 9),
+    "dungeon-rl": ("Dungeon-rl", "2026-03", "2026-11", 34),
 }
+# Private repos: the page offers a code walkthrough instead of a GitHub link.
+PRIVATE = {"dungeon-rl"}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -116,6 +119,13 @@ def video(src, poster, title, caption, track=None, cross=False):
 
 def p(*paras):
     return "\n".join(f"<p>{x}</p>" for x in paras)
+
+
+def inline_shot(img, w, h, alt, bar_label, cap):
+    return (f'<figure class="inline-shot reveal"><div class="shot">'
+            f'<div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{bar_label}</span></div>'
+            f'<img src="../images/cases/{img}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>'
+            f'<figcaption class="shot-cap">{cap}</figcaption></figure>')
 
 
 # ── content ──────────────────────────────────────────────────────────────
@@ -895,9 +905,75 @@ CASES.append(dict(
     ],
 ))
 
+# 10 ── DungeonRL ──────────────────────────────────────────────────────────
+CASES.append(dict(
+    slug="dungeon-rl",
+    short="DungeonRL",
+    title="DungeonRL: a dungeon that learns how you fight",
+    desc="Case study: a roguelike whose difficulty director is a LinUCB contextual bandit, pretrained on bot players and still learning from each player. It beats fixed difficulty rules in held-out bot runs.",
+    eyebrow="Case study · Reinforcement learning in games",
+    h1='A dungeon that <span class="accent">learns how you fight</span>',
+    lede="A roguelike with a learning director, the Architect. After every floor it looks at how much that floor hurt you and how you deal your damage, then decides what to send next. It was trained on bot players first and keeps learning from you, and at the end of a run it shows you what it learned.",
+    stack=["Python", "pygame-ce", "NumPy", "LinUCB", "pytest", "GitHub Actions"],
+    links=[],
+    shot=("dungeon-rl.webp", 960, 540, "Run-over screen with the score on the left and the Architect's dossier on the right: damage from bolts 55%, archers hurt you most, its favourite answer was archers and shamans on 7 of 7 floors, peak threat x2.00", "game over · the Architect's dossier",
+          "The end of a run. The dossier on the right is computed from that run's records, not canned text."),
+    numbers=[
+        ("0.382", "flow reward for the trained Architect, against 0.338 for always pushing harder and 0.135 for never changing anything", "120 held-out bot runs per director"),
+        ("39%", "floors in the flow zone, against 33% for always pushing harder and 6% for no change", "floors 2–9 · about 750 floors per director"),
+        ("12", "options it chooses between before each floor: 4 enemy mixes × 3 intensity steps", "one small linear model per option"),
+    ],
+    chapters=[
+        ("The problem", p(
+            '<span class="big-quote">A fixed difficulty curve is too easy for some players and too hard for others.</span>',
+            "A floor that a strong player walks through is as dull as a floor that flattens a weak one. The game needs to judge, floor by floor, how hard to push this particular player, and in what way.",
+            "Here that judgement is a learning problem. The Architect is scored by a <strong>flow reward</strong> that peaks when a floor costs about 45% of your maximum health and no lives. A walkover scores as badly as a floor that flattens you.",
+        )),
+        ("What I built", "\n".join([
+            flow("One floor", [
+                ("", "1", "Read the last floor and how you fight"),
+                ("", "2", "LinUCB picks 1 of 12 options"),
+                ("gate", "3", "Rules cap the intensity"),
+                ("", "4", "The floor plays out"),
+                ("good", "5", "Flow reward updates that option"),
+            ]),
+            legend("gate", "good"),
+            "<h3>Parts</h3>",
+            points([
+                "<strong>The Architect.</strong> A contextual bandit (LinUCB): a small linear model per option that predicts the coming floor's flow reward from damage taken, time, lives lost, current health, the share of damage dealt with bolts, how often you dodge, and the current intensity. Each option is an enemy mix (balanced, archers and shamans, flankers and grunts, or brutes and bombers) plus a step: ease off, hold or push hard.",
+                "<strong>Learning from bots, then from you.</strong> A training script runs 600 games by scripted players of different skill and style through the real game, headlessly, and saves the result as the shipped prior. In play, it updates after every floor and saves per player. The prior is weighted down to the equivalent of 30 floors per option, so your own play overrules it within a few runs.",
+                "<strong>Rules it does not learn.</strong> A per-floor intensity cap keeps the opening gentle, depth scaling is fixed, and a mercy rule eases off if you are nearly dead on a floor that has already cost you most of a health bar. Floors you chose to make harder are not used for learning, since that difficulty was your decision.",
+                "<strong>It explains itself.</strong> A line beside its eye when it changes tack (&ldquo;You favour the blade. It sends brutes and bombers.&rdquo;) and a dossier at the end of the run, both computed from that run's records.",
+                "<strong>A simulation built for training.</strong> The game core is headless and deterministic: one call advances one 60 Hz step and returns events, and all gameplay randomness comes from one seeded source. A seed and a sequence of inputs replay exactly, so bots can play the real game headlessly for training and evaluation. A pytest suite covers replay, dungeon connectivity over many seeds, every item and boon, and the bandit's learning and persistence; CI runs it on every push.",
+            ]),
+            "<h3>The Mirror</h3>",
+            p("Ten times a second, whenever an enemy is near, the game records how far you keep from it, whether you charge, back off or circle, and when you swing, shoot, dodge or use your ability. The recording is stored relative to the enemy and kept between runs. On floor 10 a guardian fights by playing it back at you."),
+            inline_shot("dungeon-rl-mirror.webp", 960, 540, "Floor 10: the Mirror guardian's health bar across the top, the player just after losing a life with 2 attempts remaining, and the threat meter at x1.97", "floor 10 · the Mirror",
+                         "The Mirror guardian on floor 10. The threat meter, top right, shows how hard the Architect is pushing."),
+        ])),
+        ("Results", "\n".join([
+            p("Held-out evaluation from the repository: 120 bot runs per director, the same bots and seeds for each, floors 2–9. Flow reward runs from 1.0 (every floor in the flow zone) down; ± is one standard error."),
+            table(["Director", "#Flow reward", "#Floors in flow zone", "#Walkover floors", "#Lives lost per run"], [
+                ("Trained Architect", ("0.382 ± 0.013", "zero"), ("39%", "zero"), "25%", "0.54"),
+                ("Always push harder", "0.338 ± 0.012", "33%", "36%", "0.43"),
+                ("Random option each floor", "0.215 ± 0.009", "16%", "62%", "0.38"),
+                ("Never change anything", "0.135 ± 0.007", "6%", "75%", "0.30"),
+            ], cls="data"),
+            p("The trained model is well ahead of doing nothing or choosing at random. Against the simplest sensible rule, always pushing harder, it leads by 0.044 flow reward, 2.4 standard errors of the difference. In training it came to favour archers and shamans, and brutes and bombers."),
+            caveat("Read this honestly", "The players are bots, not people: they navigate perfectly, and their skill is a dodge probability and an attention-lapse rate. The result shows that the learning loop works and beats fixed rules on this population. How well the prior suits human players is unknown until people play it, which is why it keeps learning per player."),
+        ])),
+        ("Limits", points([
+            "No human playtesting yet. Balance and the prior are tuned against bots, and the Mirror has only been exercised with synthetic recordings and bots.",
+            "Even for the trained Architect, 25% of floors were walkovers for the bots.",
+            "Web and Android builds are wired up but not yet run or built.",
+            "The optional daily leaderboard cannot tell whether a score was really earned.",
+        ], limits=True)),
+    ],
+))
+
 # Page order (also the pager order).
 ORDER = ["aravex", "agentshield", "ai-security-gateway", "boundary-discovery", "ai-grc-toolkit",
-         "banking-agent", "rampart", "fullstack-crm", "llmops", "enterprise-rag"]
+         "banking-agent", "rampart", "fullstack-crm", "llmops", "enterprise-rag", "dungeon-rl"]
 CASES.sort(key=lambda c: ORDER.index(c["slug"]))
 assert [c["slug"] for c in CASES] == ORDER
 
@@ -914,7 +990,12 @@ def render(i, c):
     prev_c, next_c = CASES[(i - 1) % n], CASES[(i + 1) % n]
     url = f"{SITE}case-studies/{c['slug']}.html"
     repo, *_ = REPO_FACTS[c["slug"]]
-    repo_url = f"https://github.com/ara-5/{repo}"
+    private = c["slug"] in PRIVATE
+    repo_url = None if private else f"https://github.com/ara-5/{repo}"
+    source = ('Private repository · <a class="inline" href="../index.html#contact">code walkthrough on request</a>' if private
+              else f'<a href="{repo_url}" target="_blank" rel="noopener">github.com/ara-5/{repo}</a>')
+    actions = "".join(link_btn(*l) for l in c["links"])
+    actions_html = f'<div class="actions">{actions}</div>' if actions else ""
     if c.get("shot"):
         img, w, h, alt, bar_label, cap = c["shot"]
         img_url = f"{SITE}images/cases/{img}"
@@ -938,7 +1019,8 @@ def render(i, c):
         "datePublished": PUBLISHED,
         "author": {"@type": "Person", "name": "Athira Anil Kumar", "url": SITE,
                    "sameAs": ["https://www.linkedin.com/in/athira-a-k", "https://github.com/ara-5"]},
-        "about": {"@type": "SoftwareSourceCode", "name": c["short"], "codeRepository": repo_url,
+        "about": {"@type": "SoftwareSourceCode", "name": c["short"],
+                  **({"codeRepository": repo_url} if repo_url else {}),
                   "author": {"@type": "Person", "name": "Athira Anil Kumar"}},
         "isPartOf": {"@type": "WebSite", "name": "Athira Anil Kumar · Portfolio", "url": SITE},
     }
@@ -1001,13 +1083,13 @@ def render(i, c):
       <h1>{c['h1']}</h1>
       <p class="lede">{c['lede']}</p>
       <div class="meta">
-        <div class="actions">{''.join(link_btn(*l) for l in c['links'])}</div>
+        {actions_html}
         <div class="stack" aria-label="Built with">{''.join(f'<span>{s}</span>' for s in c['stack'])}</div>
       </div>
       <dl class="facts">
         <div><dt>Role</dt><dd>Solo project · sole contributor</dd></div>
         <div><dt>Timeline</dt><dd>{timeline(c['slug'])}</dd></div>
-        <div><dt>Source</dt><dd><a href="{repo_url}" target="_blank" rel="noopener">github.com/ara-5/{repo}</a></dd></div>
+        <div><dt>Source</dt><dd>{source}</dd></div>
       </dl>
     </section>
 

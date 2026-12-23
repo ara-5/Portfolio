@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DungeonRL: a dungeon that learns how you fight · Athira Anil Kumar</title>
+<meta name="description" content="Case study: a roguelike whose difficulty director is a LinUCB contextual bandit, pretrained on bot players and still learning from each player. It beats fixed difficulty rules in held-out bot runs.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="DungeonRL: a dungeon that learns how you fight">
+<meta property="og:description" content="Case study: a roguelike whose difficulty director is a LinUCB contextual bandit, pretrained on bot players and still learning from each player. It beats fixed difficulty rules in held-out bot runs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/dungeon-rl.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/images/cases/dungeon-rl.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DungeonRL: a dungeon that learns how you fight">
+<meta name="twitter:description" content="Case study: a roguelike whose difficulty director is a LinUCB contextual bandit, pretrained on bot players and still learning from each player. It beats fixed difficulty rules in held-out bot runs.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/dungeon-rl.webp">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/dungeon-rl.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "DungeonRL: a dungeon that learns how you fight",
+ "description": "Case study: a roguelike whose difficulty director is a LinUCB contextual bandit, pretrained on bot players and still learning from each player. It beats fixed difficulty rules in held-out bot runs.",
+ "url": "https://ara-5.github.io/Portfolio/case-studies/dungeon-rl.html",
+ "image": "https://ara-5.github.io/Portfolio/images/cases/dungeon-rl.webp",
+ "inLanguage": "en",
+ "datePublished": "2026-12-23",
+ "author": {
+  "@type": "Person",
+  "name": "Athira Anil Kumar",
+  "url": "https://ara-5.github.io/Portfolio/",
+  "sameAs": [
+   "https://www.linkedin.com/in/athira-a-k",
+   "https://github.com/ara-5"
+  ]
+ },
+ "about": {
+  "@type": "SoftwareSourceCode",
+  "name": "DungeonRL",
+  "author": {
+   "@type": "Person",
+   "name": "Athira Anil Kumar"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Athira Anil Kumar · Portfolio",
+  "url": "https://ara-5.github.io/Portfolio/"
+ }
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>11</b> / 11</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · Reinforcement learning in games</p>
+      <h1>A dungeon that <span class="accent">learns how you fight</span></h1>
+      <p class="lede">A roguelike with a learning director, the Architect. After every floor it looks at how much that floor hurt you and how you deal your damage, then decides what to send next. It was trained on bot players first and keeps learning from you, and at the end of a run it shows you what it learned.</p>
+      <div class="meta">
+        
+        <div class="stack" aria-label="Built with"><span>Python</span><span>pygame-ce</span><span>NumPy</span><span>LinUCB</span><span>pytest</span><span>GitHub Actions</span></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo project · sole contributor</dd></div>
+        <div><dt>Timeline</dt><dd>Mar 2026 – Nov 2026 · 34 commits</dd></div>
+        <div><dt>Source</dt><dd>Private repository · <a class="inline" href="../index.html#contact">code walkthrough on request</a></dd></div>
+      </dl>
+    </section>
+
+    <figure class="reveal">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>game over · the Architect's dossier</span></div>
+        <img src="../images/cases/dungeon-rl.webp" alt="Run-over screen with the score on the left and the Architect's dossier on the right: damage from bolts 55%, archers hurt you most, its favourite answer was archers and shamans on 7 of 7 floors, peak threat x2.00" width="960" height="540" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="shot-cap">The end of a run. The dossier on the right is computed from that run's records, not canned text.</figcaption>
+    </figure>
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b>0.382</b><p>flow reward for the trained Architect, against 0.338 for always pushing harder and 0.135 for never changing anything</p><small>120 held-out bot runs per director</small></div><div class="num reveal"><b>39%</b><p>floors in the flow zone, against 33% for always pushing harder and 6% for no change</p><small>floors 2–9 · about 750 floors per director</small></div><div class="num reveal"><b>12</b><p>options it chooses between before each floor: 4 enemy mixes × 3 intensity steps</p><small>one small linear model per option</small></div>
+    </section>
+    
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">A fixed difficulty curve is too easy for some players and too hard for others.</span></p>
+<p>A floor that a strong player walks through is as dull as a floor that flattens a weak one. The game needs to judge, floor by floor, how hard to push this particular player, and in what way.</p>
+<p>Here that judgement is a learning problem. The Architect is scored by a <strong>flow reward</strong> that peaks when a floor costs about 45% of your maximum health and no lives. A walkover scores as badly as a floor that flattens you.</p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p class="flow-cap">One floor</p>
+<div class="flow reveal">
+<div class="step"><em>1</em><strong>Read the last floor and how you fight</strong></div>
+<div class="step"><em>2</em><strong>LinUCB picks 1 of 12 options</strong></div>
+<div class="step gate"><em>3</em><strong>Rules cap the intensity</strong></div>
+<div class="step"><em>4</em><strong>The floor plays out</strong></div>
+<div class="step good"><em>5</em><strong>Flow reward updates that option</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-good">verified outcome</span></div>
+<h3>Parts</h3>
+<ul class="points"><li><strong>The Architect.</strong> A contextual bandit (LinUCB): a small linear model per option that predicts the coming floor's flow reward from damage taken, time, lives lost, current health, the share of damage dealt with bolts, how often you dodge, and the current intensity. Each option is an enemy mix (balanced, archers and shamans, flankers and grunts, or brutes and bombers) plus a step: ease off, hold or push hard.</li><li><strong>Learning from bots, then from you.</strong> A training script runs 600 games by scripted players of different skill and style through the real game, headlessly, and saves the result as the shipped prior. In play, it updates after every floor and saves per player. The prior is weighted down to the equivalent of 30 floors per option, so your own play overrules it within a few runs.</li><li><strong>Rules it does not learn.</strong> A per-floor intensity cap keeps the opening gentle, depth scaling is fixed, and a mercy rule eases off if you are nearly dead on a floor that has already cost you most of a health bar. Floors you chose to make harder are not used for learning, since that difficulty was your decision.</li><li><strong>It explains itself.</strong> A line beside its eye when it changes tack (&ldquo;You favour the blade. It sends brutes and bombers.&rdquo;) and a dossier at the end of the run, both computed from that run's records.</li><li><strong>A simulation built for training.</strong> The game core is headless and deterministic: one call advances one 60 Hz step and returns events, and all gameplay randomness comes from one seeded source. A seed and a sequence of inputs replay exactly, so bots can play the real game headlessly for training and evaluation. A pytest suite covers replay, dungeon connectivity over many seeds, every item and boon, and the bandit's learning and persistence; CI runs it on every push.</li></ul>
+<h3>The Mirror</h3>
+<p>Ten times a second, whenever an enemy is near, the game records how far you keep from it, whether you charge, back off or circle, and when you swing, shoot, dodge or use your ability. The recording is stored relative to the enemy and kept between runs. On floor 10 a guardian fights by playing it back at you.</p>
+<figure class="inline-shot reveal"><div class="shot"><div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>floor 10 · the Mirror</span></div><img src="../images/cases/dungeon-rl-mirror.webp" alt="Floor 10: the Mirror guardian's health bar across the top, the player just after losing a life with 2 attempts remaining, and the threat meter at x1.97" width="960" height="540" loading="lazy" decoding="async"></div><figcaption class="shot-cap">The Mirror guardian on floor 10. The threat meter, top right, shows how hard the Architect is pushing.</figcaption></figure>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">03</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<p>Held-out evaluation from the repository: 120 bot runs per director, the same bots and seeds for each, floors 2–9. Flow reward runs from 1.0 (every floor in the flow zone) down; ± is one standard error.</p>
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Director / Flow reward / Floors in flow zone / Walkover floors / Lives lost per run table"><table class="data"><thead><tr><th>Director</th><th class="n">Flow reward</th><th class="n">Floors in flow zone</th><th class="n">Walkover floors</th><th class="n">Lives lost per run</th></tr></thead><tbody><tr><td>Trained Architect</td><td class="n zero">0.382 ± 0.013</td><td class="n zero">39%</td><td class="n">25%</td><td class="n">0.54</td></tr><tr><td>Always push harder</td><td class="n">0.338 ± 0.012</td><td class="n">33%</td><td class="n">36%</td><td class="n">0.43</td></tr><tr><td>Random option each floor</td><td class="n">0.215 ± 0.009</td><td class="n">16%</td><td class="n">62%</td><td class="n">0.38</td></tr><tr><td>Never change anything</td><td class="n">0.135 ± 0.007</td><td class="n">6%</td><td class="n">75%</td><td class="n">0.30</td></tr></tbody></table></div>
+<p>The trained model is well ahead of doing nothing or choosing at random. Against the simplest sensible rule, always pushing harder, it leads by 0.044 flow reward, 2.4 standard errors of the difference. In training it came to favour archers and shamans, and brutes and bombers.</p>
+<div class="caveat reveal"><b>Read this honestly</b>The players are bots, not people: they navigate perfectly, and their skill is a dodge probability and an attention-lapse rate. The result shows that the learning loop works and beats fixed rules on this population. How well the prior suits human players is unknown until people play it, which is why it keeps learning per player.</div>
+</div></section><section class="chapter" id="limits" aria-labelledby="h-limits"><div class="chapter-label"><span class="idx">04</span><h2 id="h-limits">Limits</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>No human playtesting yet. Balance and the prior are tuned against bots, and the Mirror has only been exercised with synthetic recordings and bots.</li><li>Even for the trained Architect, 25% of floors were walkovers for the bots.</li><li>Web and Android builds are wired up but not yet run or built.</li><li>The optional daily leaderboard cannot tell whether a score was really earned.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="enterprise-rag.html"><small>← Previous</small><strong>Enterprise Agentic RAG</strong></a>
+      <a class="next" href="aravex.html"><small>Next →</small><strong>Aravex: attack, defend, verify</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures come from the project's own README and docs; role and dates from its GitHub history.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>
