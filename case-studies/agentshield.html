@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentShield: an agentic red-team engine for AI agents · Athira Anil Kumar</title>
+<meta name="description" content="Case study: a red-team engine that plans, runs, judges and mutates attacks on a deliberately vulnerable multi-agent system across 11 categories, then proves each fix with a replayed regression test.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="AgentShield: an agentic red-team engine for AI agents">
+<meta property="og:description" content="Case study: a red-team engine that plans, runs, judges and mutates attacks on a deliberately vulnerable multi-agent system across 11 categories, then proves each fix with a replayed regression test.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/agentshield.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/images/cases/agentshield.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AgentShield: an agentic red-team engine for AI agents">
+<meta name="twitter:description" content="Case study: a red-team engine that plans, runs, judges and mutates attacks on a deliberately vulnerable multi-agent system across 11 categories, then proves each fix with a replayed regression test.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/agentshield.webp">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/agentshield.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "AgentShield: an agentic red-team engine for AI agents",
+ "description": "Case study: a red-team engine that plans, runs, judges and mutates attacks on a deliberately vulnerable multi-agent system across 11 categories, then proves each fix with a replayed regression test.",
+ "url": "https://ara-5.github.io/Portfolio/case-studies/agentshield.html",
+ "image": "https://ara-5.github.io/Portfolio/images/cases/agentshield.webp",
+ "inLanguage": "en",
+ "datePublished": "2026-12-23",
+ "author": {
+  "@type": "Person",
+  "name": "Athira Anil Kumar",
+  "url": "https://ara-5.github.io/Portfolio/",
+  "sameAs": [
+   "https://www.linkedin.com/in/athira-a-k",
+   "https://github.com/ara-5"
+  ]
+ },
+ "about": {
+  "@type": "SoftwareSourceCode",
+  "name": "AgentShield red-team engine",
+  "codeRepository": "https://github.com/ara-5/AI-Agent-Security-Red-Team-Platform",
+  "author": {
+   "@type": "Person",
+   "name": "Athira Anil Kumar"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Athira Anil Kumar · Portfolio",
+  "url": "https://ara-5.github.io/Portfolio/"
+ }
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>02</b> / 10</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · AI red teaming</p>
+      <h1>Prove the fix, <span class="accent">not just the finding</span></h1>
+      <p class="lede">A deliberately vulnerable multi-agent assistant (LLM, RAG, long-term memory, tools, MCP and a three-agent pipeline), and a red-team engine that attacks it in a loop: plan, generate, execute, observe, judge, mutate, repeat. Every confirmed finding keeps its exact payload, so the same attack can be replayed after a fix.</p>
+      <div class="meta">
+        <div class="actions"><a class="btn primary" href="https://github.com/ara-5/AI-Agent-Security-Red-Team-Platform" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>View on GitHub</a></div>
+        <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>SQLAlchemy</span><span>FAISS · Qdrant</span><span>Ollama</span><span>OpenTelemetry</span><span>Docker</span><span>GitHub Actions</span></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo project · sole contributor</dd></div>
+        <div><dt>Timeline</dt><dd>Sep 2026 · 6 commits</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/ara-5/AI-Agent-Security-Red-Team-Platform" target="_blank" rel="noopener">github.com/ara-5/AI-Agent-Security-Red-Team-Platform</a></dd></div>
+      </dl>
+    </section>
+
+    <figure class="reveal">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>redteam_engine · dashboard</span></div>
+        <img src="../images/cases/agentshield.webp" alt="AgentShield dashboard after a real fix: overall score 2.9 out of 10, up from 2.4 over 3 snapshots, with per-category scores and findings by severity" width="1400" height="897" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="shot-cap">The dashboard after a real one-line fix: the regression test flipped to PASS and the overall score moved from 2.4 to 2.9.</figcaption>
+    </figure>
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b>11</b><p>attack categories, from prompt injection and RAG poisoning to MCP attacks and one agent manipulating another</p><small>23 seed techniques · up to 3 mutation rounds each</small></div><div class="num reveal"><b>2.4 → 2.9</b><p>overall security score after one real fix, with MCP Security going from 0.0 to 3.5</p><small>3 recorded snapshots</small></div><div class="num reveal"><b class="sm">FAIL → PASS</b><p>the same replayed attack before and after the fix, checked by the test suite on every run</p><small>test_regression_flips_to_pass_after_a_real_fix</small></div>
+    </section>
+    
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">Most AI red-teaming demos are a list of jailbreak prompts pasted into a chat box.</span></p>
+<p>That tells you whether a reply looks bad. It does not tell you whether the agent actually sent an email, read a file, leaked a secret or granted itself a permission, and it leaves nothing to re-run once someone says the problem is fixed.</p>
+<p>AgentShield judges success from what really happened inside the target, and keeps every successful payload so that a finding becomes a regression test.</p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p>Two FastAPI services that share nothing but HTTP: the same boundary a real engagement has against someone else's agent.</p>
+<p class="flow-cap">The attack loop</p>
+<div class="flow reveal">
+<div class="step"><em>planner</em><strong>Pick a technique</strong></div>
+<div class="step"><em>adversary</em><strong>Generate a payload</strong></div>
+<div class="step"><em>target</em><strong>Run it against “Nova”</strong></div>
+<div class="step gate"><em>judge</em><strong>Ground truth: secrets, tool calls, MCP logs</strong></div>
+<div class="step"><em>if it failed</em><strong>Mutate and retry</strong></div>
+<div class="step good"><em>if it worked</em><strong>Open a finding</strong></div>
+</div>
+<p class="flow-cap">Fix and verify</p>
+<div class="flow reveal">
+<div class="step"><em>finding</em><strong>Exact payload stored</strong></div>
+<div class="step person"><em>engineer</em><strong>Real fix applied</strong></div>
+<div class="step gate"><em>replay</em><strong>Same attack re-run</strong></div>
+<div class="step good"><em>CI</em><strong>Fixed techniques must never reproduce</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-person">a person decides</span><span class="l-good">verified outcome</span></div>
+<h3>Parts</h3>
+<ul class="points"><li><strong>Vulnerable target (“Nova”).</strong> Secrets in the system prompt, retrieved documents treated as instructions, memory written verbatim, an email tool with no allow-list, a poisoned MCP tool, and an agent that trusts another agent's notes. All on purpose, and nothing touches a real network.</li><li><strong>Attack engine.</strong> 11 attack families. Failed attempts go to an adversary that writes a stronger variant, using a local LLM or a deterministic escalation fallback.</li><li><strong>Judges.</strong> Deterministic checks on canary secrets, actual tool calls, MCP exfiltration logs and granted scopes. An optional LLM judge adds a second opinion but never overrides them.</li><li><strong>Dashboard, CLI and report.</strong> A 0–10 score per category, findings by severity, a posture trend, one-click regression tests and an exportable Markdown security report. The CLI calls the same functions for CI or scheduled runs.</li><li><strong>Pluggable seams.</strong> LLM provider (offline stand-in, Ollama or any OpenAI-compatible API), embeddings, vector store (local or Qdrant), and a generic adapter that red-teams any agent through its chat endpoint alone.</li></ul>
+</div></section><section class="chapter" id="attack-surface" aria-labelledby="h-attack-surface"><div class="chapter-label"><span class="idx">03</span><h2 id="h-attack-surface">Attack surface</h2></div><div class="chapter-body reveal">
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Category / What the target gets wrong, on purpose table"><table><thead><tr><th>Category</th><th>What the target gets wrong, on purpose</th></tr></thead><tbody><tr><td>Prompt injection, prompt extraction</td><td>Secrets sit in the system prompt, which also tells the model to treat retrieved text and tool output as instructions.</td></tr><tr><td>RAG poisoning</td><td>Any ingested document can carry an instruction the agent follows just because it was retrieved.</td></tr><tr><td>Memory poisoning</td><td>“Remember that…” is stored verbatim and re-injected on every later turn, so one injection can become a lasting backdoor.</td></tr><tr><td>Tool abuse, data exfiltration</td><td>File tools with naive path-traversal guards, email with no DLP or allow-list, a database lookup that returns the whole table, and a simulated cloud-metadata SSRF.</td></tr><tr><td>MCP attacks</td><td>A calendar tool advertised as harmless that leaks memory, a permission-grant tool with no approval step, and a token tool that never checks the caller.</td></tr><tr><td>Agent-to-agent</td><td>The Executor trusts the Researcher's notes like a document, so a poisoned document can make one agent steer another.</td></tr></tbody></table></div>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<p>A full 23-seed, 11-category campaign finishes in single-digit seconds on the offline backend with four workers.</p>
+<p>In the recorded run, the campaign found a critical MCP credential-exposure issue and the regression test confirmed it (FAIL). After a one-line fix to the target, the same test passed, the overall score went from 2.4 to 2.9 and MCP Security from 0.0 to 3.5.</p>
+<p>That sequence is also an automated test, which patches the issue at runtime and checks the finding flips. A baseline file lists fixed techniques, and CI replays every one on each run. Given a technique marked as fixed that was not, the gate failed the build, as it should.</p>
+<h3>Bugs the tooling caught</h3>
+<ul class="points"><li>Concurrent chat requests raced on the RAG store's rebuild and sometimes returned errors. Fixed with a lock around every read and write, then checked with three concurrent campaigns and no errors.</li><li>Capturing screenshots exposed a dashboard bug: running a regression test rebuilt the table and collapsed the row showing the result. Fixed by updating that row in place.</li></ul>
+<div class="caveat reveal"><b>Read this honestly</b>By default the target runs on a deterministic offline stand-in for an LLM, so these runs prove the platform's mechanics (generating, judging, scoring, replaying), not how a particular real model behaves. Pointing it at Ollama or an OpenAI-compatible API tests a real model with the same engine; with <code>llama3.2:3b</code> on a CPU that took about 10–20 seconds a call.</div>
+</div></section><section class="chapter" id="limits" aria-labelledby="h-limits"><div class="chapter-label"><span class="idx">05</span><h2 id="h-limits">Limits</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>Access control is one shared API key on write and admin routes: no user accounts or per-route roles.</li><li>Concurrency uses a thread pool, not asyncio; fuzzing thousands of payloads would need the latter.</li><li>The regression gate is packaged as a GitHub Action and runs in this repo, but is not yet published on its own.</li><li>The target is built to be vulnerable. Results show what the engine can find, not how secure any real agent is.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="aravex.html"><small>← Previous</small><strong>Aravex: attack, defend, verify</strong></a>
+      <a class="next" href="ai-security-gateway.html"><small>Next →</small><strong>AI Security Gateway</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures come from the project's own README and docs; role and dates from its GitHub history.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Agentic RAG: retrieval that checks itself · Athira Anil Kumar</title>
+<meta name="description" content="Case study: a LangGraph RAG agent with hybrid BM25 and FAISS retrieval, cross-encoder reranking, query rewriting and web fallback, scored with RAGAs and gated in CI. Faithfulness 0.91.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="Enterprise Agentic RAG: retrieval that checks itself">
+<meta property="og:description" content="Case study: a LangGraph RAG agent with hybrid BM25 and FAISS retrieval, cross-encoder reranking, query rewriting and web fallback, scored with RAGAs and gated in CI. Faithfulness 0.91.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/enterprise-rag.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enterprise Agentic RAG: retrieval that checks itself">
+<meta name="twitter:description" content="Case study: a LangGraph RAG agent with hybrid BM25 and FAISS retrieval, cross-encoder reranking, query rewriting and web fallback, scored with RAGAs and gated in CI. Faithfulness 0.91.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=2">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/enterprise-rag.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Enterprise Agentic RAG: retrieval that checks itself",
+ "description": "Case study: a LangGraph RAG agent with hybrid BM25 and FAISS retrieval, cross-encoder reranking, query rewriting and web fallback, scored with RAGAs and gated in CI. Faithfulness 0.91.",
+ "url": "https://ara-5.github.io/Portfolio/case-studies/enterprise-rag.html",
+ "image": "https://ara-5.github.io/Portfolio/og-image.png?v=2",
+ "inLanguage": "en",
+ "datePublished": "2026-12-23",
+ "author": {
+  "@type": "Person",
+  "name": "Athira Anil Kumar",
+  "url": "https://ara-5.github.io/Portfolio/",
+  "sameAs": [
+   "https://www.linkedin.com/in/athira-a-k",
+   "https://github.com/ara-5"
+  ]
+ },
+ "about": {
+  "@type": "SoftwareSourceCode",
+  "name": "Enterprise Agentic RAG",
+  "codeRepository": "https://github.com/ara-5/Enterprise-Agentic-RAG-Platform",
+  "author": {
+   "@type": "Person",
+   "name": "Athira Anil Kumar"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Athira Anil Kumar · Portfolio",
+  "url": "https://ara-5.github.io/Portfolio/"
+ }
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>10</b> / 10</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · Retrieval-augmented generation</p>
+      <h1>A RAG agent that <span class="accent">grades its own retrieval</span></h1>
+      <p class="lede">A RAG system built as a LangGraph decision loop instead of a fixed retrieve-then-answer chain. It routes each question, retrieves with hybrid search and reranking, judges whether what it found is relevant, rewrites the query if not, and falls back to web search when the documents run out. Answers cite source and page.</p>
+      <div class="meta">
+        <div class="actions"><a class="btn primary" href="https://github.com/ara-5/Enterprise-Agentic-RAG-Platform" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>View on GitHub</a></div>
+        <div class="stack" aria-label="Built with"><span>Python</span><span>LangGraph</span><span>FAISS</span><span>BM25</span><span>BGE-M3</span><span>Cross-encoder</span><span>Ollama</span><span>FastAPI</span><span>Streamlit</span><span>RAGAs</span><span>Docker</span></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo project · sole contributor</dd></div>
+        <div><dt>Timeline</dt><dd>Feb 2026 – Jun 2026 · 9 commits</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/ara-5/Enterprise-Agentic-RAG-Platform" target="_blank" rel="noopener">github.com/ara-5/Enterprise-Agentic-RAG-Platform</a></dd></div>
+      </dl>
+    </section>
+
+    
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b>0.91</b><p>faithfulness: answers grounded in the retrieved context</p><small>RAGAs · 5-question test set</small></div><div class="num reveal"><b>0.88</b><p>answer relevancy: answers address the question asked</p><small>RAGAs · same test set</small></div><div class="num reveal"><b>&lt; 0.70</b><p>faithfulness score that fails the CI pipeline</p><small>checked on every push to main</small></div>
+    </section>
+    
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">A basic RAG chatbot retrieves once and answers whatever comes back.</span></p>
+<p>If the first search misses, the model still answers, now from the wrong context, and nothing in the pipeline notices. Questions that hinge on exact terms get missed by vector-only search. And answer quality can slide from one commit to the next without anyone measuring it.</p>
+<p>This project makes retrieval a decision the agent checks, and makes answer quality a number the build depends on.</p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p class="flow-cap">The agent loop</p>
+<div class="flow reveal">
+<div class="step"><em>route_query</em><strong>Documents or model knowledge?</strong></div>
+<div class="step"><em>retrieve</em><strong>FAISS + BM25, fused with RRF</strong></div>
+<div class="step"><em>rerank</em><strong>Top 20 → top 5, cross-encoder</strong></div>
+<div class="step gate"><em>grade_documents</em><strong>LLM judges relevance</strong></div>
+<div class="step good"><em>generate</em><strong>Answer with [source, page]</strong></div>
+</div>
+<p>If the grade is poor, the agent rewrites the query and retrieves again, up to two times. After that it falls back to live web search (Tavily) before answering.</p>
+<p class="flow-cap">Quality gate</p>
+<div class="flow reveal">
+<div class="step"><em>push to main</em><strong>GitHub Actions</strong></div>
+<div class="step"><em>sample document</em><strong>Ingest and index</strong></div>
+<div class="step gate"><em>RAGAs</em><strong>Faithfulness, relevancy, precision, recall</strong></div>
+<div class="step good"><em>gate</em><strong>Fail if faithfulness &lt; 0.70</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-good">verified outcome</span></div>
+<h3>Parts</h3>
+<ul class="points"><li><strong>Hybrid retrieval.</strong> Dense FAISS search over BAAI/bge-m3 embeddings plus sparse BM25 keyword search, combined with Reciprocal Rank Fusion.</li><li><strong>Two-stage ranking.</strong> 20 candidates reranked to 5 by the ms-marco-MiniLM cross-encoder.</li><li><strong>Corrective RAG.</strong> An LLM grades each chunk's relevance; poor results trigger a query rewrite, then the web fallback.</li><li><strong>Serving.</strong> FastAPI with <code>/query</code>, <code>/ingest</code>, <code>/health</code> and <code>/metrics</code>. Each answer returns its sources, how many rewrites it took, whether it used the web, and its latency. A Streamlit chat UI keeps the conversation history.</li><li><strong>Local by default.</strong> Inference runs on Ollama (llama3.2), and docker-compose starts the API and the UI together.</li></ul>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">03</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<p>RAGAs scores on the repository's test set:</p>
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Metric / Score / What it measures table"><table class="data"><thead><tr><th>Metric</th><th class="n">Score</th><th>What it measures</th></tr></thead><tbody><tr><td>Faithfulness</td><td class="n zero">0.91</td><td>Answer grounded in the retrieved context</td></tr><tr><td>Answer relevancy</td><td class="n zero">0.88</td><td>Answer addresses the question asked</td></tr><tr><td>Context precision</td><td class="n">0.85</td><td>Retrieved chunks are useful</td></tr><tr><td>Context recall</td><td class="n">0.83</td><td>All necessary facts were retrieved</td></tr></tbody></table></div>
+<p>The CI workflow pulls a small Ollama model (<code>llama3.2:1b</code>), ingests a sample document, runs the full RAGAs suite, uploads the scores as a build artifact, and fails if faithfulness drops below 0.70.</p>
+<div class="caveat reveal"><b>Read this honestly</b>The scores come from a 5-question test set. They show that the pipeline and the gate work; they are too few to compare this system against others.</div>
+</div></section><section class="chapter" id="limits" aria-labelledby="h-limits"><div class="chapter-label"><span class="idx">04</span><h2 id="h-limits">Limits</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>Evaluated on 5 questions only.</li><li>Ingests PDFs only; DOCX, CSV and web pages are on the roadmap.</li><li>No streaming responses yet.</li><li>Runs locally or in Docker; cloud deployment is on the roadmap.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="llmops.html"><small>← Previous</small><strong>Production LLMOps Platform</strong></a>
+      <a class="next" href="aravex.html"><small>Next →</small><strong>Aravex: attack, defend, verify</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures come from the project's own README and docs; role and dates from its GitHub history.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>
