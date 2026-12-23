@@ -17,9 +17,8 @@
 <meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/llmops.webp">
 <link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/llmops.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="case.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -28,7 +27,7 @@
 <header class="topbar">
   <div class="wrap">
     <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
-    <span class="crumb">Case study <b>06</b> / 06</span>
+    <span class="crumb">Case study <b>07</b> / 07</span>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
@@ -56,6 +55,7 @@
     <section class="numbers" aria-label="Key numbers">
       <div class="num reveal"><b>7</b><p>quality scores per request: hallucination, faithfulness, relevance, precision@k, recall@k, MRR and NDCG</p><small>LLM judges + deterministic metrics</small></div><div class="num reveal"><b>exit 1</b><p>what the regression runner returns when quality or latency regresses past its baseline, so it can gate CI</p><small>scripts/run_regression.py</small></div><div class="num reveal"><b>$0.00</b><p>recorded cost of a live request that Claude failed and a local Ollama model recovered, in the same trace</p><small>verified live</small></div>
     </section>
+    
 
     <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
 <p><span class="big-quote">An LLM feature in production fails quietly.</span></p>
@@ -81,7 +81,7 @@
 <h3>Parts</h3>
 <ul class="points"><li><strong>Instrumentation SDK.</strong> Wraps the Anthropic streaming API to capture latency, time to first token, tokens per second, token usage including cache reads and writes, and cost from a per-model pricing table.</li><li><strong>Backend.</strong> FastAPI and Postgres with a schema modelled on OpenTelemetry's GenAI conventions, and first-class status, error type and retry count on every trace.</li><li><strong>Eval engine.</strong> Structured-output LLM judges for hallucination, faithfulness and relevance, plus deterministic precision@k, recall@k, MRR and NDCG.</li><li><strong>Registries.</strong> Append-only prompt versions with diffing and rollback, and versioned golden Q&amp;A datasets with expected answers and expected retrieval document IDs.</li><li><strong>Demo RAG app.</strong> TF-IDF retrieval over a fixed 32-document knowledge base, so retrieval metrics have real ground truth to score against.</li></ul>
 </div></section><section class="chapter" id="design-decisions" aria-labelledby="h-design-decisions"><div class="chapter-label"><span class="idx">03</span><h2 id="h-design-decisions">Design decisions</h2></div><div class="chapter-body reveal">
-<div class="table-wrap reveal"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Follow OpenTelemetry's GenAI conventions</td><td>The data would plug into a real OTel collector with minimal translation; extension attributes cover cost, TTFT and retrieval doc IDs.</td></tr><tr><td>Append-only registries</td><td>Rollback creates a new version pointing at old content, so a trace's prompt version always resolves to the exact template that produced it.</td></tr><tr><td>Judge calls are traced too</td><td>“How much do evals cost?” is answered from the same data as “how much does the product cost?”.</td></tr><tr><td>A CLI with a real exit code</td><td>A regression check you have to remember to open is a check nobody runs. An exit code drops straight into CI.</td></tr><tr><td>Fallback inside the same trace</td><td>The failed span and the recovering span sit in one waterfall, and the fallback rate becomes a reliability signal for the provider.</td></tr></tbody></table></div>
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Decision / Why table"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Follow OpenTelemetry's GenAI conventions</td><td>The data would plug into a real OTel collector with minimal translation; extension attributes cover cost, TTFT and retrieval doc IDs.</td></tr><tr><td>Append-only registries</td><td>Rollback creates a new version pointing at old content, so a trace's prompt version always resolves to the exact template that produced it.</td></tr><tr><td>Judge calls are traced too</td><td>“How much do evals cost?” is answered from the same data as “how much does the product cost?”.</td></tr><tr><td>A CLI with a real exit code</td><td>A regression check you have to remember to open is a check nobody runs. An exit code drops straight into CI.</td></tr><tr><td>Fallback inside the same trace</td><td>The failed span and the recovering span sit in one waterfall, and the fallback rate becomes a reliability signal for the provider.</td></tr></tbody></table></div>
 </div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
 <p><strong>Verified live:</strong> with the API key unset and the fallback on, the demo endpoint retried on <code>ollama:llama3.2:3b</code> and returned a grounded answer at a cost of $0.00, with the trace recording <code>status: ok</code>, the fallback model and the fallback tags.</p>
 <p>35 tests cover cost calculation against the pricing table (including cache rates and the free local tier), retrieval metrics against hand-computed fixtures, the regression threshold logic, the SDK's capture against mocked Anthropic and Ollama streams, and the ingest and query API end to end against a real Postgres instance.</p>

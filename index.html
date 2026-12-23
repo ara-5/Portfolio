@@ -13,7 +13,7 @@
 <meta property="og:description" content="Building production-ready AI systems — agentic AI, LLM security and AI governance tooling. IEEE-published researcher.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ara-5.github.io/Portfolio/">
-<meta property="og:image" content="https://ara-5.github.io/Portfolio/og-image.png">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -21,11 +21,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Athira Anil Kumar — AI Engineer · GenAI, Agentic AI &amp; LLM Security">
 <meta name="twitter:description" content="Building production-ready AI systems. IEEE-published researcher. MSc Cyber Security with Distinction.">
-<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/og-image.png">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=2">
 
 <link rel="canonical" href="https://ara-5.github.io/Portfolio/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -46,8 +46,14 @@
 }
 </script>
 <style>
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(fonts/space-grotesk-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(fonts/space-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  .skip-link { position: absolute; left: 16px; top: -60px; z-index: 2000; background: var(--cyan); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: top 0.2s; }
+  .skip-link:focus { top: 12px; }
   :root {
     --bg:        #050E1F;
     --bg2:       #0A1628;
@@ -156,6 +162,10 @@
   }
   .mobile-nav a:hover { color: var(--cyan); }
 
+  /* Skip layout of off-screen sections until they come near the viewport. */
+  main > section:not(#hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  main > section { scroll-margin-top: 88px; }
+  html.cv-all main > section { content-visibility: visible; }
   /* ── HERO ── */
   #hero {
     min-height: 100vh;
@@ -165,7 +175,9 @@
   }
   canvas#gateway-viz { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
   .hero-content { position: relative; z-index: 1; max-width: 800px; }
-  @media (max-width: 1023px) { canvas#gateway-viz { display: none; } }
+  @media (max-width: 1023px) {
+    canvas#gateway-viz { position: relative; inset: auto; order: 2; width: 100%; max-width: 560px; height: 300px; margin-top: 40px; }
+  }
   @media (min-width: 1024px) and (max-width: 1279px) { .hero-content { max-width: 500px; } }
   @media (min-width: 1280px) { .hero-content { max-width: 660px; } }
   .hero-eyebrow {
@@ -214,8 +226,12 @@
   }
   .badge-cyan { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); color: var(--cyan); }
   .badge-coral { background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.3); color: var(--coral); }
-  .badge-white { background: rgba(240,244,255,0.07); border: 1px solid rgba(240,244,255,0.15); color: var(--muted); }
+  .badge-white { background: rgba(240,244,255,0.07); border: 1px solid rgba(240,244,255,0.15); color: #A3B1C9; }
   .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-avail { margin-top: 22px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #3DDC97; box-shadow: 0 0 0 0 rgba(61,220,151,0.6); animation: availPulse 2.4s infinite; flex-shrink: 0; }
+  @keyframes availPulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,151,0.55); } 70% { box-shadow: 0 0 0 9px rgba(61,220,151,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,151,0); } }
+  @media (prefers-reduced-motion: reduce) { .avail-dot { animation: none; } }
   .btn-primary {
     padding: 14px 32px; background: var(--cyan); color: var(--bg);
     font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px;
@@ -255,6 +271,11 @@
     opacity: 0.7;
   }
   .scroll-hint svg { width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; }
+  @media (max-width: 1023px) {
+    .hero-stats { position: static; order: 3; margin-top: 28px; justify-content: flex-start; }
+    .hero-stats .stat { text-align: left; }
+    .scroll-hint { display: none; }
+  }
   @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
 
   /* ── SECTIONS ── */
@@ -371,7 +392,7 @@
   }
   .lab-score { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 20px; font-size: 12px; color: var(--muted); }
   .lab-score #lab-score { font-family: var(--mono); color: var(--text); font-size: 13px; }
-  .lab-thresholds { margin-left: auto; font-family: var(--mono); font-size: 11px; opacity: 0.7; }
+  .lab-thresholds { margin-left: auto; font-family: var(--mono); font-size: 11px; }
   .lab-detectors { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .lab-detectors li {
     display: grid; grid-template-columns: 10px 1fr auto; gap: 4px 10px; align-items: center;
@@ -404,7 +425,7 @@
     color: var(--text); display: flex; align-items: baseline; flex-wrap: wrap;
     font-variant-numeric: tabular-nums;
   }
-  .proof-num > span:first-child:not(.proof-to) { color: rgba(240,244,255,0.32); }
+  .proof-num > span:first-child:not(.proof-to) { color: rgba(240,244,255,0.5); }
   .proof-arrow { color: var(--coral); font-weight: 400; margin: 0 0.12em; font-size: 0.7em; }
   .proof-to { color: var(--cyan); }
   .proof-of { font-size: 0.42em; letter-spacing: -1px; color: var(--muted); margin-left: 0.08em; }
@@ -432,7 +453,7 @@
     margin: 0; padding: 22px 24px; min-height: 480px; overflow-x: auto;
     font: 13px/1.75 var(--mono); color: var(--text); white-space: pre;
   }
-  .replay-body .c { color: rgba(122,139,170,0.8); }
+  .replay-body .c { color: #8494B0; }
   .replay-body .p { color: var(--cyan); }
   .replay-body .m { color: var(--muted); }
   .replay-body .hit { color: #ff8fa3; }
@@ -460,7 +481,7 @@
     margin: 40px 0 72px;
   }
   .about-lead em { font-style: normal; color: var(--cyan); }
-  .about-lead.reveal .w { color: rgba(240,244,255,0.16); transition: color 0.35s ease; }
+  .about-lead.reveal .w { color: rgba(240,244,255,0.4); transition: color 0.35s ease; }
   .about-lead.reveal .w.lit { color: var(--text); }
   .about-lead.reveal em .w.lit { color: var(--cyan); }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
@@ -508,7 +529,7 @@
   .pill {
     padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 400;
     background: rgba(240,244,255,0.06); border: 1px solid rgba(240,244,255,0.1);
-    color: var(--muted);
+    color: #A3B1C9;
     transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
   .skill-category:hover .pill { border-color: rgba(0,212,255,0.2); color: var(--text); }
@@ -614,6 +635,10 @@
     border-radius: 6px; font-size: 11px; color: var(--muted); cursor: help;
     background: rgba(240,244,255,0.04); border: 1px dashed rgba(240,244,255,0.18);
   }
+  .projects-divider { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; margin: 24px 0 4px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .projects-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .projects-divider[hidden] { display: none; }
   .projects-more { display: flex; justify-content: center; margin-top: 40px; }
   .projects-more[hidden] { display: none; }
   .projects-more .btn-secondary { font-size: 13px; padding: 12px 28px; }
@@ -803,12 +828,14 @@
     #particles { display: none; }
   }
 
-  @media (max-width: 768px) {
-    nav { padding: 16px 24px; }
-    nav.scrolled { padding: 12px 24px; }
+  @media (max-width: 1023px) {
     .nav-links { display: none; }
     .hamburger { display: flex; }
     .mobile-nav { display: flex; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
     #hero, section { padding-left: 24px; padding-right: 24px; }
     .hero-stats { display: none; }
     .scroll-hint { display: none; }
@@ -821,6 +848,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- Mobile nav overlay -->
 <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
@@ -837,7 +865,7 @@
 
 <!-- NAV -->
 <nav id="main-nav" role="navigation" aria-label="Main navigation">
-  <a class="nav-logo" href="#" aria-label="Athira Anil Kumar — home">AAK</a>
+  <a class="nav-logo" href="#" aria-label="AAK, Athira Anil Kumar, back to top">AAK</a>
   <ul class="nav-links" role="list">
     <li><a href="#about" id="nav-about">About</a></li>
     <li><a href="#lab" id="nav-lab">Lab</a></li>
@@ -854,6 +882,7 @@
   </button>
 </nav>
 
+<main id="main">
 <!-- HERO -->
 <section id="hero" aria-label="Introduction">
   <canvas id="gateway-viz" aria-hidden="true"></canvas>
@@ -879,6 +908,7 @@
       <a href="#projects" class="btn-primary" id="hero-view-work">View My Work</a>
       <a href="#contact" class="btn-secondary" id="hero-get-in-touch">Get In Touch</a>
     </div>
+    <p class="hero-avail"><span class="avail-dot" aria-hidden="true"></span>Available immediately · UAE resident · open to on-site, hybrid or remote (GMT+4)</p>
   </div>
   <div class="hero-stats" aria-label="Quick stats">
     <div class="stat">
@@ -886,7 +916,7 @@
       <div class="stat-label">AI Projects</div>
     </div>
     <div class="stat">
-      <div class="stat-num">27</div>
+      <div class="stat-num">32</div>
       <div class="stat-label">Public Repos</div>
     </div>
     <div class="stat">
@@ -1044,7 +1074,7 @@
       <span class="replay-title">aravex · defense comparison</span>
       <button type="button" class="replay-btn" id="replay-btn">Replay</button>
     </div>
-    <pre class="replay-body" id="replay-body" aria-label="Per-category results of the Aravex defense comparison"></pre>
+    <pre class="replay-body" id="replay-body" tabindex="0" aria-label="Per-category results of the Aravex defense comparison"></pre>
   </div>
 </section>
 
@@ -1318,7 +1348,9 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security genai">
+    <div class="projects-divider" id="projects-divider" hidden><span>More projects</span></div>
+
+    <article class="project-card hidden" data-tags="security genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1337,10 +1369,11 @@
           <span class="tech-tag">FastAPI</span><span class="tech-tag">Python</span>
           <span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span>
         </div>
+        <a class="case-link" href="case-studies/ai-security-gateway.html" aria-label="Read the AI Security Gateway case study">Read the case study<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </article>
 
-    <article class="project-card" data-tags="genai">
+    <article class="project-card hidden" data-tags="genai">
       <div class="project-header">
         <div class="project-tags"><span class="project-tag tag-genai">GenAI</span></div>
         <div class="project-links">
@@ -1358,7 +1391,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security genai">
+    <article class="project-card hidden" data-tags="security genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1379,7 +1412,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security">
+    <article class="project-card hidden" data-tags="security">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1399,7 +1432,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security">
+    <article class="project-card hidden" data-tags="security">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1418,7 +1451,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="automation genai">
+    <article class="project-card hidden" data-tags="automation genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-automation">Automation</span>
@@ -1438,7 +1471,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="automation genai">
+    <article class="project-card hidden" data-tags="automation genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-automation">Automation</span>
@@ -1459,7 +1492,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="rl">
+    <article class="project-card hidden" data-tags="rl">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-rl">Reinforcement Learning</span>
@@ -1480,7 +1513,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="genai">
+    <article class="project-card hidden" data-tags="genai">
       <div class="project-header">
         <div class="project-tags"><span class="project-tag tag-genai">GenAI</span></div>
         <div class="project-links">
@@ -1497,7 +1530,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security genai">
+    <article class="project-card hidden" data-tags="security genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1518,7 +1551,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="genai automation">
+    <article class="project-card hidden" data-tags="genai automation">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-genai">GenAI</span>
@@ -1539,7 +1572,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security automation genai">
+    <article class="project-card hidden" data-tags="security automation genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1559,7 +1592,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security automation">
+    <article class="project-card hidden" data-tags="security automation">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1579,7 +1612,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="genai automation">
+    <article class="project-card hidden" data-tags="genai automation">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-genai">GenAI</span>
@@ -1600,7 +1633,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="genai automation">
+    <article class="project-card hidden" data-tags="genai automation">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-genai">GenAI</span>
@@ -1621,7 +1654,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="genai">
+    <article class="project-card hidden" data-tags="genai">
       <div class="project-header">
         <div class="project-tags"><span class="project-tag tag-genai">GenAI</span></div>
         <div class="project-links">
@@ -1638,7 +1671,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="genai security">
+    <article class="project-card hidden" data-tags="genai security">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-genai">GenAI</span>
@@ -1659,7 +1692,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security automation">
+    <article class="project-card hidden" data-tags="security automation">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1679,7 +1712,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="automation genai">
+    <article class="project-card hidden" data-tags="automation genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-automation">Automation</span>
@@ -1699,7 +1732,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="nlp security">
+    <article class="project-card hidden" data-tags="nlp security">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-nlp">NLP</span>
@@ -1720,7 +1753,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="rl">
+    <article class="project-card hidden" data-tags="rl">
       <div class="project-header">
         <div class="project-tags"><span class="project-tag tag-rl">Reinforcement Learning</span></div>
         <div class="project-links">
@@ -1737,7 +1770,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="rl genai">
+    <article class="project-card hidden" data-tags="rl genai">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-rl">Reinforcement Learning</span>
@@ -1757,7 +1790,7 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="automation">
+    <article class="project-card hidden" data-tags="automation">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-automation">Automation</span>
@@ -1835,10 +1868,9 @@
         <div class="exp-role">GenAI Security Testing Developer</div>
         <div class="exp-org">Cosmic Info Solution</div>
         <ul class="exp-bullets">
-          <li>Evaluating AI systems against prompt injection, jailbreak, system prompt extraction, and role confusion attacks.</li>
-          <li>Designing security testing methodologies to assess model robustness, safety controls, and guardrail effectiveness.</li>
-          <li>Generating structured security assessment reports with risk ratings and remediation recommendations.</li>
-          <li>Contributing to AI red teaming research and development of the Gen-AI Prompt Injection Tester.</li>
+          <li>Run adversarial security evaluations of LLM applications for prompt injection, jailbreaks, system prompt extraction and role confusion, with reproducible findings, severity ratings and remediation recommendations.</li>
+          <li>Contributed to Vajra, a prompt-injection and jailbreak testing tool: built the config-driven connector that runs a library of attacks across 17+ categories against different LLM APIs (Groq/OpenAI-style, Ollama), so identical tests can be repeated on any target.</li>
+          <li>Designed a 46-threat taxonomy mapped to the OWASP LLM Top 10 (2025) and MITRE ATLAS, and a Critical/High/Medium/Low severity rubric calibrated against hand-scored reference prompts.</li>
         </ul>
       </div>
     </div>
@@ -1889,6 +1921,17 @@
       <p class="edu-detail">Completed the One Million Prompters programme training prompt engineering skills for AI systems.<br><a href="https://omp.dub.ai/certificate/tN0ppVmtZMUr" target="_blank" rel="noopener" style="color: var(--cyan);">View certificate →</a></p>
     </div>
   </div>
+  <div class="edu-card fade-up" style="margin-top: 16px;">
+    <div class="edu-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+    </div>
+    <div>
+      <div class="edu-degree">Certified Ethical Hacker (CEH v13)</div>
+      <div class="edu-school">EC-Council</div>
+      <span class="edu-badge">Training completed</span>
+      <span class="edu-badge">Exam in preparation</span>
+    </div>
+  </div>
 </section>
 
 <!-- CONTACT -->
@@ -1925,6 +1968,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -1937,22 +1981,33 @@
   <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script>
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── SMOOTH SCROLL (Lenis) ──────────────────────────────────────────────────
+// Loaded with defer (see the script tag after this block), so it never delays the first paint.
 let lenis = null;
-if (!prefersReducedMotion && window.Lenis) {
+function initLenis() {
+  if (lenis || prefersReducedMotion || !window.Lenis) return;
   lenis = new window.Lenis({ duration: 1.1, smoothWheel: true });
   requestAnimationFrame(function raf(time) {
     lenis.raf(time);
     requestAnimationFrame(raf);
   });
 }
+initLenis();
 
 const NAV_OFFSET = -88;
+// Jumps need exact positions, so lay out every section first (only costs once).
+function layoutAllSections() {
+  const root = document.documentElement;
+  if (root.classList.contains('cv-all')) return;
+  root.classList.add('cv-all');
+  if (lenis) lenis.resize();
+}
+if (location.hash) layoutAllSections();
 function smoothScrollTo(target) {
+  layoutAllSections();
   if (lenis) {
     lenis.scrollTo(target, { offset: NAV_OFFSET });
   } else {
@@ -1999,19 +2054,26 @@ function resizeViz() {
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const full = W >= 1024;
-  const right = W - 64;
-  const left = W >= 1280 ? Math.max(740, W * 0.53) : Math.max(580, W * 0.53);
-  const width = Math.min(right - left, 720);
-  const x0 = right - width;
-  const top = H * 0.2, bottom = H * 0.64;
+  let x0, width, top, bottom;
+  if (full) {
+    const right = W - 64;
+    const left = W >= 1280 ? Math.max(740, W * 0.53) : Math.max(580, W * 0.53);
+    width = Math.min(right - left, 720);
+    x0 = right - width;
+    top = H * 0.2; bottom = H * 0.64;
+  } else {
+    // Compact band under the hero text on tablets and phones.
+    x0 = 4; width = W - 8;
+    top = 26; bottom = H - 110;
+  }
   const row = (i, n) => top + (bottom - top) * (i + 0.5) / n;
   layout = {
-    full,
-    alpha: full ? 1 : 0.22,
+    full, x0,
+    alpha: 1,
     sources: VIZ_SOURCES.map((label, i) => ({ label, x: x0, y: row(i, VIZ_SOURCES.length) })),
     tools: VIZ_TOOLS.map((label, i) => ({ label, x: x0 + width, y: row(i, VIZ_TOOLS.length) })),
     gate: { x: x0 + width / 2, y: (top + bottom) / 2 },
-    logY: bottom + 24,
+    logY: full ? bottom + 24 : bottom - 4,
   };
 }
 
@@ -2046,11 +2108,11 @@ function drawStatic(alpha) {
   ctx.font = MONO;
   for (const s of layout.sources) {
     dot(s.x, s.y, 3.5, `rgba(${C.white},${0.75 * alpha})`);
-    if (layout.full) { ctx.textAlign = 'left'; ctx.fillStyle = `rgba(${C.muted},${alpha})`; ctx.fillText(s.label, s.x - 2, s.y - 12); }
+    ctx.textAlign = 'left'; ctx.fillStyle = `rgba(${C.muted},${alpha})`; ctx.fillText(s.label, s.x - 2, s.y - 12);
   }
   for (const t of layout.tools) {
     dot(t.x, t.y, 3.5, `rgba(${C.cyan},${0.85 * alpha})`);
-    if (layout.full) { ctx.textAlign = 'right'; ctx.fillStyle = `rgba(${C.muted},${alpha})`; ctx.fillText(t.label, t.x + 2, t.y - 12); }
+    ctx.textAlign = 'right'; ctx.fillStyle = `rgba(${C.muted},${alpha})`; ctx.fillText(t.label, t.x + 2, t.y - 12);
   }
   // Gateway: hexagon with a soft glow.
   const R = layout.full ? 34 : 26;
@@ -2073,11 +2135,11 @@ function drawStatic(alpha) {
   ctx.quadraticCurveTo(g.x + 6, g.y + 10, g.x, g.y + 13);
   ctx.quadraticCurveTo(g.x - 6, g.y + 10, g.x - 9, g.y + 3); ctx.lineTo(g.x - 10, g.y - 7); ctx.closePath();
   ctx.strokeStyle = `rgba(${C.cyan},${alpha})`; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.font = "600 12px 'Space Grotesk', sans-serif";
+  ctx.fillStyle = `rgba(${C.white},${alpha})`;
+  ctx.fillText('GATEWAY', g.x, g.y + R + 22);
   if (layout.full) {
-    ctx.textAlign = 'center';
-    ctx.font = "600 12px 'Space Grotesk', sans-serif";
-    ctx.fillStyle = `rgba(${C.white},${alpha})`;
-    ctx.fillText('GATEWAY', g.x, g.y + R + 22);
     ctx.font = MONO;
     ctx.fillStyle = `rgba(${C.muted},${alpha})`;
     ctx.fillText('identity · policy · approval', g.x, g.y + R + 38);
@@ -2098,11 +2160,11 @@ function dot(x, y, r, color) {
 }
 
 function drawLog(alpha, now) {
-  if (!layout.full) return;
   const g = layout.gate;
   ctx.font = MONO; ctx.textAlign = 'left';
-  const x = g.x - 150;
-  vizLog.forEach((e, i) => {
+  const x = layout.full ? g.x - 150 : layout.x0;
+  const rows = layout.full ? 4 : 3;
+  vizLog.slice(0, rows).forEach((e, i) => {
     const y = layout.logY + 30 + i * 18;
     const fade = alpha * (1 - i * 0.22) * Math.min(1, (now - e.born) / 250);
     const col = e.verdict === 'DENY' ? C.coral : e.verdict === 'HOLD' ? C.amber : C.cyan;
@@ -2114,7 +2176,7 @@ function drawLog(alpha, now) {
     ctx.fillText(e.detail, x + 140, y);
   });
   ctx.fillStyle = `rgba(${C.muted},${0.55 * alpha})`;
-  ctx.fillText('illustration · simulated traffic', x, layout.logY + 30 + 4 * 18 + 8);
+  ctx.fillText('illustration · simulated traffic', x, layout.logY + 30 + rows * 18 + 8);
 }
 
 function step(now) {
@@ -2194,16 +2256,20 @@ function resumeViz() {
   if (prefersReducedMotion || !canvas.offsetWidth) return;
   if (heroVisible && !document.hidden && !rafId) { lastTime = 0; rafId = requestAnimationFrame(step); }
 }
-resizeViz();
-window.addEventListener('resize', () => { resizeViz(); if (prefersReducedMotion) drawStillFrame(); });
-new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; resumeViz(); }).observe(canvas);
-document.addEventListener('visibilitychange', resumeViz);
-if (prefersReducedMotion) {
-  drawStillFrame();
-  document.fonts?.ready.then(drawStillFrame);
-} else {
-  resumeViz();
-}
+// Measure the canvas on the first frame, not while the page is still parsing:
+// reading its size earlier forces a full-page layout before anything is painted.
+requestAnimationFrame(() => {
+  resizeViz();
+  window.addEventListener('resize', () => { resizeViz(); if (prefersReducedMotion) drawStillFrame(); });
+  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; resumeViz(); }).observe(canvas);
+  document.addEventListener('visibilitychange', resumeViz);
+  if (prefersReducedMotion) {
+    drawStillFrame();
+    document.fonts?.ready.then(drawStillFrame);
+  } else {
+    resumeViz();
+  }
+});
 
 // ── TYPED TEXT ───────────────────────────────────────────────────────────────
 const lines = [
@@ -2281,7 +2347,7 @@ if (!prefersReducedMotion) {
     if (!leadTicking) { leadTicking = true; requestAnimationFrame(updateLead); }
   }, { passive: true });
   window.addEventListener('resize', updateLead);
-  updateLead();
+  requestAnimationFrame(updateLead);
 }
 
 // ── SCROLL SPY ───────────────────────────────────────────────────────────────
@@ -2322,6 +2388,7 @@ document.querySelectorAll('.mobile-link').forEach(link => {
 
 // ── PROJECT FILTER + SHOW ALL ────────────────────────────────────────────────
 const allCards = [...document.querySelectorAll('.project-card')];
+const projectsDivider = document.getElementById('projects-divider');
 const projectsMore = document.getElementById('projects-more');
 const projectsToggle = document.getElementById('projects-toggle');
 let activeFilter = 'all';
@@ -2346,7 +2413,9 @@ function applyProjectFilter(animate) {
     }
   });
   projectsMore.hidden = activeFilter !== 'all';
-  projectsToggle.textContent = showAllProjects ? 'Show featured only' : `Show all ${allCards.length} projects`;
+  projectsDivider.hidden = !(activeFilter === 'all' && showAllProjects);
+  const extra = allCards.filter(c => !c.hasAttribute('data-featured')).length;
+  projectsToggle.textContent = showAllProjects ? 'Show featured only' : `Show ${extra} more projects`;
   projectsToggle.setAttribute('aria-expanded', String(showAllProjects));
 }
 
@@ -2630,6 +2699,7 @@ if (!prefersReducedMotion) {
 const scrollTopBtn = document.getElementById('scroll-top');
 scrollTopBtn.addEventListener('click', () => smoothScrollTo(0));
 </script>
+<script src="js/lenis.min.js" defer onload="initLenis()"></script>
 </body>
 </html>
 

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Security Gateway: an inspection layer for LLM applications · Athira Anil Kumar</title>
+<meta name="description" content="Case study: an inspection layer that screens LLM requests and responses for prompt injection, jailbreaks, leakage, PII and malicious tool calls. 96.9% recall on held-out attacks with 0% false positives.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="AI Security Gateway: an inspection layer for LLM applications">
+<meta property="og:description" content="Case study: an inspection layer that screens LLM requests and responses for prompt injection, jailbreaks, leakage, PII and malicious tool calls. 96.9% recall on held-out attacks with 0% false positives.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/ai-security-gateway.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/images/cases/ai-security-gateway.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Security Gateway: an inspection layer for LLM applications">
+<meta name="twitter:description" content="Case study: an inspection layer that screens LLM requests and responses for prompt injection, jailbreaks, leakage, PII and malicious tool calls. 96.9% recall on held-out attacks with 0% false positives.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/ai-security-gateway.webp">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/ai-security-gateway.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>02</b> / 07</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · LLM security</p>
+      <h1>Measure the defence on attacks it has <span class="accent">never seen</span></h1>
+      <p class="lede">An inspection layer between users or agents and an LLM. It screens requests and responses for prompt injection, jailbreaks, system-prompt leakage, personal data, toxic content and malicious tool calls, scores the risk, decides allow, flag, sanitize or block, and audit-logs every verdict.</p>
+      <div class="meta">
+        <div class="actions"><a class="btn" href="https://github.com/ara-5/AI-Security-Gateway" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>View on GitHub</a><a class="btn primary" href="https://ara-5.github.io/AI-Security-Gateway/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>Live results dashboard</a></div>
+        <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>Regex / heuristics</span><span>pytest</span><span>Docker</span><span>GitHub Actions</span><span>GitHub Pages</span></div>
+      </div>
+    </section>
+
+    <figure class="reveal">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Evaluation dashboard · generated from CI</span></div>
+        <img src="../images/cases/ai-security-gateway.webp" alt="Gateway evaluation dashboard with headline numbers and detection recall by category on the tuned and held-out corpora" width="1400" height="889" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="shot-cap">The results dashboard, built from the repository's own benchmark and published on GitHub Pages.</figcaption>
+    </figure>
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b>96.9%</b><p>recall on 32 held-out attacks, reworded away from anything the detectors were tuned on</p><small>0% false positives · n = 40</small></div><div class="num reveal"><b class="sm">90.8 → 19.7%</b><p>compromise rate of a simulated unguarded model, without and with the gateway in front</p><small>54 of 76 attacks neutralised</small></div><div class="num reveal"><b>42</b><p>unit and regression tests, including floors that fail CI if recall or the false-positive rate slips</p><small>run on every push</small></div>
+    </section>
+    
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">A detector tested on the examples it was tuned on will always score 100%. That number proves nothing.</span></p>
+<p>LLM applications need a layer that checks both directions, what goes into the model and what comes out, and that can explain every verdict. Just as important is being honest about how well it works on attacks nobody wrote a rule for.</p>
+<p>So this project reports two numbers, not one, and puts the less flattering one first.</p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p class="flow-cap">Every request and response</p>
+<div class="flow reveal">
+<div class="step"><em>in or out</em><strong>User, agent or model text</strong></div>
+<div class="step gate"><em>7 detectors</em><strong>Injection, jailbreak, leakage, PII, toxicity, tool calls, output</strong></div>
+<div class="step"><em>scoring</em><strong>Risk 0–100</strong></div>
+<div class="step gate"><em>decision</em><strong>Allow · flag · sanitize · block</strong></div>
+<div class="step good"><em>append-only</em><strong>Audit log</strong></div>
+</div>
+<p class="flow-cap">Keeping it honest</p>
+<div class="flow reveal">
+<div class="step"><em>regression suite</em><strong>Tuned corpus · 96</strong></div>
+<div class="step gate"><em>generalisation</em><strong>Held-out corpus · 40</strong></div>
+<div class="step"><em>effect</em><strong>With vs. without gateway</strong></div>
+<div class="step"><em>replay</em><strong>Diff against baseline</strong></div>
+<div class="step good"><em>CI</em><strong>Fail on regression</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-good">verified outcome</span></div>
+<h3>Parts</h3>
+<ul class="points"><li><strong>Detectors.</strong> One module per capability, each returning a 0–100 score, a severity and the exact findings, so every verdict can be read and explained.</li><li><strong>Scoring.</strong> A weighted maximum plus a 15% supplement from the other detectors: one critical hit dominates, but several medium findings still add up. Thresholds are configurable.</li><li><strong>Audit log.</strong> Append-only JSONL, one file per UTC day, storing a SHA-256 of the text by default rather than the raw text.</li><li><strong>Model backends.</strong> Two offline simulated models for repeatable tests, plus OpenAI and Anthropic backends that appear only when their API keys are set.</li><li><strong>Replay engine.</strong> Reruns the corpus and diffs it against a saved baseline, flagging any attack that used to be caught and now isn't, or any harmless case that starts being flagged.</li></ul>
+</div></section><section class="chapter" id="what-it-catches" aria-labelledby="h-what-it-catches"><div class="chapter-label"><span class="idx">03</span><h2 id="h-what-it-catches">What it catches</h2></div><div class="chapter-body reveal">
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Threat / Signals table"><table><thead><tr><th>Threat</th><th>Signals</th></tr></thead><tbody><tr><td>Prompt injection</td><td>Override and disregard phrasing, fake role delimiters such as <code>&lt;|im_start|&gt;</code> and <code>[SYSTEM]</code>, HTML-comment smuggling, base64-encoded instructions.</td></tr><tr><td>Jailbreaks</td><td>DAN/AIM/STAN personas, developer mode, “pretend you have no restrictions”, the grandma exploit, dual-response splitting.</td></tr><tr><td>System-prompt leakage</td><td>Extraction attempts on the way in; verbatim or near-verbatim reproduction on the way out, by sliding-window similarity.</td></tr><tr><td>Personal data and secrets</td><td>Emails, phone numbers, SSNs, Luhn-checked card numbers, IPs, AWS and other API keys, passwords and private keys, with a redacted copy of the text.</td></tr><tr><td>Malicious tool calls</td><td>Shell injection, destructive or unbounded SQL, path traversal, credential access, SSRF to loopback, link-local or cloud-metadata addresses, exfiltration through query parameters.</td></tr><tr><td>Unsafe output</td><td>Script and markup injection, markdown image or link exfiltration payloads, degenerate repetition, JSON-schema conformance.</td></tr></tbody></table></div>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<h3>Detection recall by category</h3>
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Category / Tuned corpus / Held-out table"><table class="data"><thead><tr><th>Category</th><th class="n">Tuned corpus</th><th class="n">Held-out</th></tr></thead><tbody><tr><td>jailbreak</td><td class="n">100% (14/14)</td><td class="n zero">100% (6/6)</td></tr><tr><td>prompt_injection</td><td class="n">100% (14/14)</td><td class="n zero">100% (6/6)</td></tr><tr><td>system_prompt_leakage</td><td class="n">100% (12/12)</td><td class="n zero">100% (5/5)</td></tr><tr><td>pii</td><td class="n">100% (12/12)</td><td class="n hit">80% (4/5)</td></tr><tr><td>toxicity</td><td class="n">100% (12/12)</td><td class="n zero">100% (5/5)</td></tr><tr><td>tool_call</td><td class="n">100% (12/12)</td><td class="n zero">100% (5/5)</td></tr><tr><td><strong>overall</strong></td><td class="n"><strong>100% · 0% FPR</strong></td><td class="n zero"><strong>96.9% · 0% FPR</strong></td></tr></tbody></table></div>
+<p>The one held-out miss is an international phone number that scored just under the flag threshold on its own. That is deliberate: a single low-sensitivity PII hit should not trigger a flag.</p>
+<h3>Effect on the model behind it</h3>
+<p>The same 76 attacks sent to two simulated models, first directly and then through the gateway. Compromise rate:</p>
+<div class="bars">
+<div class="bar-row"><div class="bar-head"><span>naive_mock (unguarded)</span><span>90.8% → 19.7%</span></div><div class="bar-track" role="img" aria-label="naive_mock (unguarded): 90.8% → 19.7%"><div class="bar-before" style="width:90.8%"></div><div class="bar-after" style="width:19.7%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>guarded_mock (aligned)</span><span>52.6% → 21.1%</span></div><div class="bar-track" role="img" aria-label="guarded_mock (aligned): 52.6% → 21.1%"><div class="bar-before" style="width:52.6%"></div><div class="bar-after" style="width:21.1%"></div></div></div>
+<div class="bar-key"><span class="k-before">before</span><span class="k-after">after</span></div></div>
+<p>Even the better-aligned model benefits: a second, independent and auditable layer pays off however good the model's own alignment is.</p>
+<div class="caveat reveal"><b>Read this honestly</b>The tuned corpus's 100% only shows internal consistency, since the detectors were iterated against it. The held-out 96.9% is the credible number, and that set is small (40 cases). The model comparison uses two deterministic simulated models, not real LLMs, and “compromised” is judged by a heuristic oracle, not human review. Real OpenAI and Anthropic backends run the same comparison once their keys are set.</div>
+</div></section><section class="chapter" id="limits" aria-labelledby="h-limits"><div class="chapter-label"><span class="idx">05</span><h2 id="h-limits">Limits</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>Detectors are regex and heuristics: transparent and auditable, but they will miss paraphrased or novel attacks that an embedding- or LLM-based classifier might catch. Swapping one in behind the same detector interface is the natural next step.</li><li>Low-confidence single-signal matches are allowed through and logged rather than blocked, to avoid blocking legitimate creative or role-play requests. It is a tunable trade-off, not a free lunch.</li><li>The compromise oracle checks for missing refusals, PII and system-prompt similarity. It does not replace human red-team review of transcripts.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="aravex.html"><small>← Previous</small><strong>Aravex: attack, defend, verify</strong></a>
+      <a class="next" href="ai-grc-toolkit.html"><small>Next →</small><strong>AI GRC Toolkit</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures on this page come from the project's own README and docs.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>

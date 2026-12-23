@@ -17,9 +17,8 @@
 <meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/rampart.webp">
 <link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/rampart.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="case.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -28,7 +27,7 @@
 <header class="topbar">
   <div class="wrap">
     <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
-    <span class="crumb">Case study <b>04</b> / 06</span>
+    <span class="crumb">Case study <b>05</b> / 07</span>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
@@ -56,6 +55,7 @@
     <section class="numbers" aria-label="Key numbers">
       <div class="num reveal"><b>16</b><p>rows of CISA BOD 26-04 behind every deadline: 3 days, 14 days, 60 days or the next upgrade</p><small>four facts pick the row</small></div><div class="num reveal"><b>370</b><p>NIST SP 800-53 controls in the High baseline (149 Low, 287 Moderate), from NIST's own release 5.2.0</p><small>chosen from C-I-A ratings</small></div><div class="num reveal"><b>4</b><p>RMF documents written from its own records, which list what has changed since they were approved</p><small>SSP · SAR · POA&amp;M · monthly</small></div>
     </section>
+    
 
     <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
 <p><span class="big-quote">Security facts live in separate places, so they contradict each other without anyone noticing.</span></p>
@@ -83,7 +83,7 @@
 <ul class="points"><li><strong>Vulnerability management.</strong> Imports scanner results, sets a deadline from the directive, sorts within it by asset importance, EPSS and CVSS, and tracks each finding until the fix is proven or a risk owner accepts the risk.</li><li><strong>Requirements and gap analysis.</strong> Picks the NIST baseline per system and traces every control to a requirement, a design part and a test. The weakest link decides.</li><li><strong>Service requests.</strong> Checks firewall, access and software tickets against what it knows about the server, and the strictest result picks who must approve.</li><li><strong>Security tools inventory.</strong> Compares each tool's server list with the asset inventory and shows the servers each tool misses.</li><li><strong>Documents.</strong> Writes the security plan, assessment report, plan of action and monthly operations report as Word files, and says when an approved one no longer matches reality.</li></ul>
 </div></section><section class="chapter" id="threat-model" aria-labelledby="h-threat-model"><div class="chapter-label"><span class="idx">03</span><h2 id="h-threat-model">Threat model</h2></div><div class="chapter-body reveal">
 <p>A tool that holds an organisation's weaknesses is itself a target. In short, from the project's threat model:</p>
-<div class="table-wrap reveal"><table><thead><tr><th>Threat</th><th>Control</th></tr></thead><tbody><tr><td>A hostile scan file</td><td>XML entities refused; uploads capped at 25 MB and 50,000 findings; exports neutralise spreadsheet formulas.</td></tr><tr><td>Password guessing</td><td>Passwords hashed with scrypt. Five failed sign-ins lock that username and address for 15 minutes; fifty lock the address.</td></tr><tr><td>A stolen database</td><td>Only a hash of each session token is stored.</td></tr><tr><td>Forged requests or injected script</td><td>Roles checked on the server for every change, a CSRF token on every form, and a content security policy that blocks inline scripts.</td></tr><tr><td>Quietly rewriting history</td><td>The audit log rejects edits and deletions, and each entry's hash covers the one before it.</td></tr><tr><td>Marking your own homework</td><td>The person who fixed something cannot confirm the fix; the builder cannot test; nobody decides their own request; every exception and approval has an end date.</td></tr><tr><td>Leaking data to threat feeds</td><td>Only CVE IDs are sent out when refreshing KEV, EPSS and NVD data.</td></tr></tbody></table></div>
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Threat / Control table"><table><thead><tr><th>Threat</th><th>Control</th></tr></thead><tbody><tr><td>A hostile scan file</td><td>XML entities refused; uploads capped at 25 MB and 50,000 findings; exports neutralise spreadsheet formulas.</td></tr><tr><td>Password guessing</td><td>Passwords hashed with scrypt. Five failed sign-ins lock that username and address for 15 minutes; fifty lock the address.</td></tr><tr><td>A stolen database</td><td>Only a hash of each session token is stored.</td></tr><tr><td>Forged requests or injected script</td><td>Roles checked on the server for every change, a CSRF token on every form, and a content security policy that blocks inline scripts.</td></tr><tr><td>Quietly rewriting history</td><td>The audit log rejects edits and deletions, and each entry's hash covers the one before it.</td></tr><tr><td>Marking your own homework</td><td>The person who fixed something cannot confirm the fix; the builder cannot test; nobody decides their own request; every exception and approval has an end date.</td></tr><tr><td>Leaking data to threat feeds</td><td>Only CVE IDs are sent out when refreshing KEV, EPSS and NVD data.</td></tr></tbody></table></div>
 </div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
 <p>Every push runs the tests on Linux and Windows, two code scans (CodeQL and Bandit), a check for known flaws in dependencies, and a start of the Docker image with a read-only disk and no special rights.</p>
 <p>The demo ships four sample documents as PDFs: a 17-page approved security plan, a 6-page assessment report, a 5-page plan of action and a 4-page monthly operations report, all generated from the app's own records.</p>
