@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Athira Anil Kumar — GenAI Security Testing Developer · UAE</title>
-<meta name="description" content="AI Engineer specialising in Generative AI, Agentic AI systems, LLM Security, and RAG pipelines. IEEE-published researcher. MSc Cyber Security with Distinction. Based in UAE.">
-<meta name="keywords" content="AI Engineer, Generative AI, LangGraph, RAG, LLM Security, AI Red Teaming, UAE">
+<title>Athira Anil Kumar — AI Engineer · GenAI, Agentic AI &amp; LLM Security · UAE</title>
+<meta name="description" content="AI Engineer specialising in Generative AI, Agentic AI systems, LLM Security, and AI governance. IEEE-published researcher. MSc Cyber Security with Distinction. Based in UAE.">
+<meta name="keywords" content="AI Engineer, Generative AI, Agentic AI, LangGraph, RAG, LLM Security, AI Red Teaming, AI Governance, GRC, UAE">
 <meta name="author" content="Athira Anil Kumar">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Athira Anil Kumar — AI Engineer">
-<meta property="og:description" content="Building production-ready AI systems — multi-agent RAG pipelines, LLM security frameworks, and agentic AI. IEEE-published researcher.">
+<meta property="og:title" content="Athira Anil Kumar — AI Engineer · GenAI, Agentic AI &amp; LLM Security">
+<meta property="og:description" content="Building production-ready AI systems — agentic AI, LLM security and AI governance tooling. IEEE-published researcher.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ara-5.github.io/Portfolio/">
 <meta property="og:image" content="https://ara-5.github.io/Portfolio/og-image.png">
@@ -19,7 +19,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Athira Anil Kumar — AI Engineer">
+<meta name="twitter:title" content="Athira Anil Kumar — AI Engineer · GenAI, Agentic AI &amp; LLM Security">
 <meta name="twitter:description" content="Building production-ready AI systems. IEEE-published researcher. MSc Cyber Security with Distinction.">
 <meta name="twitter:image" content="https://ara-5.github.io/Portfolio/og-image.png">
 
@@ -32,7 +32,8 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Athira Anil Kumar",
-  "jobTitle": "GenAI Security Testing Developer",
+  "jobTitle": "AI Engineer",
+  "worksFor": { "@type": "Organization", "name": "Cosmic Info Solution" },
   "url": "https://ara-5.github.io/Portfolio/",
   "email": "mailto:ara.ceh24@gmail.com",
   "sameAs": [
@@ -41,7 +42,7 @@
   ],
   "address": { "@type": "PostalAddress", "addressLocality": "Sharjah", "addressCountry": "AE" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of West London" },
-  "knowsAbout": ["Generative AI", "Agentic AI", "LLM Security", "AI Red Teaming", "RAG", "Reinforcement Learning", "Machine Learning"]
+  "knowsAbout": ["Generative AI", "Agentic AI", "LLM Security", "AI Red Teaming", "AI Governance", "RAG", "Reinforcement Learning", "Machine Learning"]
 }
 </script>
 <style>
@@ -415,6 +416,20 @@
   .tag-rl { background: rgba(168,85,247,0.12); color: #c084fc; border: 1px solid rgba(168,85,247,0.25); }
   .tag-automation { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
   .tag-nlp { background: rgba(52,211,153,0.12); color: #34d399; border: 1px solid rgba(52,211,153,0.25); }
+  .tag-grc { background: rgba(96,165,250,0.12); color: #93c5fd; border: 1px solid rgba(96,165,250,0.28); }
+  .project-thumb {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+    object-fit: cover; object-position: top;
+    border-bottom: 1px solid var(--border); background: var(--bg3);
+  }
+  .project-private {
+    display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px;
+    border-radius: 6px; font-size: 11px; color: var(--muted); cursor: help;
+    background: rgba(240,244,255,0.04); border: 1px dashed rgba(240,244,255,0.18);
+  }
+  .projects-more { display: flex; justify-content: center; margin-top: 40px; }
+  .projects-more[hidden] { display: none; }
+  .projects-more .btn-secondary { font-size: 13px; padding: 12px 28px; }
   .project-links { display: flex; gap: 10px; flex-shrink: 0; }
   .project-link {
     width: 32px; height: 32px; border-radius: 6px;
@@ -427,7 +442,7 @@
   .project-body { padding: 20px 24px 24px; flex: 1; display: flex; flex-direction: column; }
   .project-title {
     font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600;
-    color: var(--text); margin-bottom: 10px; line-height: 1.3;
+    color: var(--text); margin: 0 0 10px; line-height: 1.3;
   }
   .project-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; flex: 1; }
   .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
@@ -650,8 +665,8 @@
     <h1 class="hero-name">Athira<br><span>Anil Kumar</span></h1>
     <p class="hero-role"><span id="typed-text"></span><span class="cursor" aria-hidden="true"></span></p>
     <p class="hero-desc">
-      Building <strong>production-ready AI systems</strong> — from multi-agent RAG pipelines
-      to LLM security frameworks. MSc Cyber Security with Distinction.
+      Building <strong>production-ready AI systems</strong> — from agentic RAG pipelines
+      to LLM security and AI governance tooling. MSc Cyber Security with Distinction.
       <strong>IEEE-published researcher.</strong>
     </p>
     <div class="hero-badges" aria-label="Specialisations">
@@ -659,6 +674,7 @@
       <span class="badge badge-cyan">Agentic AI · LangGraph</span>
       <span class="badge badge-coral">LLM Security</span>
       <span class="badge badge-coral">AI Red Teaming</span>
+      <span class="badge badge-coral">AI Governance · GRC</span>
       <span class="badge badge-white">RAG · FAISS · BM25</span>
       <span class="badge badge-white">FastAPI · Docker</span>
     </div>
@@ -669,16 +685,16 @@
   </div>
   <div class="hero-stats" aria-label="Quick stats">
     <div class="stat">
-      <div class="stat-num">26<span>+</span></div>
+      <div class="stat-num" id="stat-projects">29</div>
       <div class="stat-label">AI Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">27</div>
+      <div class="stat-label">Public Repos</div>
     </div>
     <div class="stat">
       <div class="stat-num">1</div>
       <div class="stat-label">IEEE Paper</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">98<span>%</span></div>
-      <div class="stat-label">Model Accuracy</div>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">
@@ -694,7 +710,7 @@
     <div class="about-text fade-up">
       <h2 class="section-title">Building AI that<br><em>actually works</em></h2>
       <p>I'm an AI Engineer based in Sharjah, UAE, specialising in Generative AI, Agentic AI systems, and LLM Security. I build things end-to-end — from architecture to deployment.</p>
-      <p>My background spans <strong>transformer-based NLP</strong>, <strong>multi-agent orchestration with LangGraph</strong>, <strong>RAG pipelines with hybrid retrieval</strong>, and <strong>AI red teaming</strong>. I've published research at IEEE on AI-generated phishing detection and hold an MSc in Cyber Security with Distinction.</p>
+      <p>My background spans <strong>transformer-based NLP</strong>, <strong>multi-agent orchestration with LangGraph</strong>, <strong>RAG pipelines with hybrid retrieval</strong>, <strong>AI red teaming</strong>, and <strong>AI governance tooling</strong> mapped to the EU AI Act, NIST AI RMF and ISO 42001. I've published research at IEEE on AI-generated phishing detection and hold an MSc in Cyber Security with Distinction.</p>
       <p>What drives me is the intersection of capable AI and secure AI — systems that are intelligent <em>and</em> robust.</p>
       <div class="about-highlights">
         <div class="highlight-item">
@@ -794,6 +810,8 @@
         <span class="pill">Corrective RAG</span><span class="pill">Embeddings</span>
         <span class="pill">FAISS</span><span class="pill">BM25</span><span class="pill">Ollama</span>
         <span class="pill">RAGAs</span><span class="pill">Cross-Encoder Reranking</span>
+        <span class="pill">MCP</span><span class="pill">Claude API</span><span class="pill">Azure OpenAI</span>
+        <span class="pill">Semantic Kernel</span><span class="pill">LLM-as-Judge</span>
       </div>
     </div>
     <div class="skill-category">
@@ -802,7 +820,19 @@
         <span class="pill">Prompt Injection Testing</span><span class="pill">Jailbreak Testing</span>
         <span class="pill">System Prompt Extraction</span><span class="pill">AI Red Teaming</span>
         <span class="pill">LLM Security Evaluation</span><span class="pill">Adversarial Prompting</span>
-        <span class="pill">Severity Classification</span>
+        <span class="pill">Severity Classification</span><span class="pill">OWASP LLM Top 10</span>
+        <span class="pill">Zero-Trust Agent Gateways</span><span class="pill">OPA / Rego</span>
+        <span class="pill">MCP Security</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-name">AI Governance &amp; Compliance</div>
+      <div class="skill-pills">
+        <span class="pill">EU AI Act</span><span class="pill">NIST AI RMF</span>
+        <span class="pill">ISO/IEC 42001</span><span class="pill">ISO/IEC 27001</span>
+        <span class="pill">NIST SP 800-53</span><span class="pill">RMF / POA&amp;M</span>
+        <span class="pill">CISA BOD 26-04</span><span class="pill">SOC 2 Mapping</span>
+        <span class="pill">AI Risk Registers</span><span class="pill">AI Impact Assessments</span>
       </div>
     </div>
     <div class="skill-category">
@@ -827,13 +857,24 @@
         <span class="pill">FastAPI</span><span class="pill">Docker</span>
         <span class="pill">GitHub Actions</span><span class="pill">CI/CD</span>
         <span class="pill">Azure Container Apps</span><span class="pill">SSE Streaming</span>
-        <span class="pill">REST APIs</span><span class="pill">n8n</span>
+        <span class="pill">REST APIs</span><span class="pill">n8n</span><span class="pill">Zapier</span>
+        <span class="pill">SQLAlchemy</span><span class="pill">Redis</span>
+        <span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">Bicep</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-name">Full-Stack</div>
+      <div class="skill-pills">
+        <span class="pill">TypeScript</span><span class="pill">Next.js</span>
+        <span class="pill">NestJS</span><span class="pill">React</span>
+        <span class="pill">Prisma</span><span class="pill">PostgreSQL</span>
+        <span class="pill">pgvector</span><span class="pill">Postgres RLS</span><span class="pill">Auth.js</span>
       </div>
     </div>
     <div class="skill-category">
       <div class="skill-cat-name">Languages &amp; Tools</div>
       <div class="skill-pills">
-        <span class="pill">Python</span><span class="pill">JavaScript</span>
+        <span class="pill">Python</span><span class="pill">TypeScript</span><span class="pill">JavaScript</span>
         <span class="pill">C / C++</span><span class="pill">GDScript</span>
         <span class="pill">Git</span><span class="pill">Linux</span>
         <span class="pill">Godot 4</span>
@@ -846,18 +887,20 @@
 <section id="projects" aria-label="Projects">
   <div class="section-label">Projects</div>
   <h2 class="section-title fade-up">Things I've <em>built</em></h2>
-  <p class="section-sub fade-up">Production AI systems, automation pipelines, security tools, and RL-powered games.</p>
+  <p class="section-sub fade-up">Production AI systems, security and governance tools, automation pipelines, and RL-powered games. Featured work first.</p>
   <div class="filter-bar fade-up" role="group" aria-label="Project filters">
     <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
     <button class="filter-btn" data-filter="genai" id="filter-genai">Generative AI</button>
     <button class="filter-btn" data-filter="security" id="filter-security">AI Security</button>
+    <button class="filter-btn" data-filter="grc" id="filter-grc">Governance &amp; Compliance</button>
     <button class="filter-btn" data-filter="automation" id="filter-automation">Automation</button>
     <button class="filter-btn" data-filter="rl" id="filter-rl">Reinforcement Learning</button>
     <button class="filter-btn" data-filter="nlp" id="filter-nlp">NLP</button>
   </div>
   <div class="projects-grid" id="projects-grid">
 
-    <article class="project-card" data-tags="security genai">
+    <article class="project-card" data-featured data-tags="security genai">
+      <img class="project-thumb" src="images/projects/aravex.webp" alt="AgentShield red-team dashboard with an AI security scorecard and findings by severity" width="800" height="500" loading="lazy" decoding="async">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -869,7 +912,7 @@
       </div>
       <div class="project-body">
         <div class="project-metric">🛡️ 19 → 6 successful attacks behind the gateway · 5 CI pipelines · MCP proxy</div>
-        <div class="project-title">Aravex — Attack. Defend. Verify.</div>
+        <h3 class="project-title">Aravex — Attack. Defend. Verify.</h3>
         <div class="project-desc">End-to-end security platform for AI agents that unifies AgentShield and AegisAI into one feedback loop. A red-team engine attacks an agent system across 11 attack families; a zero-trust gateway decides allow, deny or human approval for every tool call; findings become draft policy rules that a person approves, and every attack is replayed to prove the fix holds. Includes an MCP proxy that puts the gateway in front of any stdio MCP server.</div>
         <div class="project-tech">
           <span class="tech-tag">FastAPI</span><span class="tech-tag">OPA/Rego</span><span class="tech-tag">MCP</span><span class="tech-tag">Prometheus</span><span class="tech-tag">GitHub Actions</span>
@@ -877,41 +920,151 @@
       </div>
     </article>
 
-    <article class="project-card" data-tags="security">
+    <article class="project-card" data-featured data-tags="grc security">
+      <img class="project-thumb" src="images/projects/ai-grc-toolkit.webp" alt="AI risk dashboard showing residual risk by AI system and control status by area" width="800" height="500" loading="lazy" decoding="async">
       <div class="project-header">
         <div class="project-tags">
+          <span class="project-tag tag-grc">GRC</span>
           <span class="project-tag tag-security">Security</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/ara-5/Autonomous-Boundary-Discovery" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Autonomous Boundary Discovery on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+          <a href="https://github.com/ara-5/AI-GRC-toolkit" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="AI GRC Toolkit on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+          <a href="https://ara-5.github.io/AI-GRC-toolkit/" target="_blank" rel="noopener" class="project-link" title="Live Dashboards" aria-label="AI GRC Toolkit live dashboards"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
         </div>
       </div>
       <div class="project-body">
-        <div class="project-metric">🔬 5-task benchmark · 20 seeds · scored against published active-learning baselines</div>
-        <div class="project-title">Autonomous Boundary Discovery</div>
-        <div class="project-desc">Benchmark and audit toolkit that finds where a black-box detector goes blind, using only safe experiments. An agent learns a readable blind-spot rule, runs a paired-intervention shortcut test and identifies missing variables — evaluated on an IEEE-14 power-grid bad-data detector and real KDD Cup 99 / UNSW-NB15 intrusion data, including withheld conditions. Defensive and simulation-only, with an honest scorecard showing where baselines win.</div>
+        <div class="project-metric">📋 77 legal requirements · 5 jurisdictions · planted-instruction attacks 33/50 → 0/50</div>
+        <h3 class="project-title">AI GRC Toolkit — AI Governance &amp; Security Assessment</h3>
+        <div class="project-desc">Describe a company and its AI systems in one file; the toolkit works out which EU, US, UK, Indian and UAE rules apply, scores risks and controls, and writes the full governance pack — policy, risk register, ISO 42001 Statement of Applicability, impact assessments, audit report and board memo — in Word and Excel. It pulls control evidence read-only from a real GitHub repository, and a built-in test lab attacks a local chatbot so the security test plan is backed by real results.</div>
         <div class="project-tech">
-          <span class="tech-tag">Python</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">SciPy</span><span class="tech-tag">pandapower</span><span class="tech-tag">pytest</span>
+          <span class="tech-tag">Python</span><span class="tech-tag">python-docx</span><span class="tech-tag">openpyxl</span><span class="tech-tag">GitHub API</span><span class="tech-tag">EU AI Act</span><span class="tech-tag">ISO 42001</span>
         </div>
       </div>
     </article>
 
-    <article class="project-card" data-tags="automation genai">
+    <article class="project-card" data-featured data-tags="genai automation">
+      <img class="project-thumb" src="images/projects/banking-agent.webp" alt="Loan pre-screening screen with UAE limit checks passed and the loan officer's decision form" width="800" height="500" loading="lazy" decoding="async">
+      <div class="project-header">
+        <div class="project-tags">
+          <span class="project-tag tag-genai">GenAI</span>
+          <span class="project-tag tag-automation">Automation</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/ara-5/banking-agent" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Loan Pre-Screening Agent on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-metric">🏦 Dubai AI Agents Championship entry · a person makes every decision</div>
+        <h3 class="project-title">Loan Pre-Screening Agent</h3>
+        <div class="project-desc">LangGraph agent that reads a payslip and a bank statement, cross-checks them, catches tampered statements and assesses affordability against UAE Central Bank personal-loan limits — then stops for a reviewer and a loan officer. The language model only reads documents; every check and calculation is plain code, and each step is checkpointed to SQLite so an application can wait for days, survive a restart and keep a full audit trail.</div>
+        <div class="project-tech">
+          <span class="tech-tag">LangGraph</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Pydantic</span><span class="tech-tag">Ollama</span><span class="tech-tag">SQLite</span><span class="tech-tag">pytest</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-featured data-tags="grc security">
+      <img class="project-thumb" src="images/projects/rampart.webp" alt="Rampart overview with overdue findings, deadlines and a 12-week trend of active findings" width="800" height="500" loading="lazy" decoding="async">
+      <div class="project-header">
+        <div class="project-tags">
+          <span class="project-tag tag-grc">GRC</span>
+          <span class="project-tag tag-security">Security</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/ara-5/Vulnerability-Management" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Rampart on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-metric">🏰 CISA BOD 26-04 deadlines · NIST SP 800-53 gap analysis · RMF documents</div>
+        <h3 class="project-title">Rampart — Vulnerability &amp; Compliance Management</h3>
+        <div class="project-desc">Web app for system security engineers that ties five jobs together: it imports scanner results and sets fix deadlines under CISA BOD 26-04, traces NIST SP 800-53 controls to requirements and tests, checks firewall and access requests before approval, finds servers each security tool misses, and writes the security plan, assessment report and POA&amp;M as Word files — flagging when an approved document no longer matches reality.</div>
+        <div class="project-tech">
+          <span class="tech-tag">FastAPI</span><span class="tech-tag">SQLAlchemy</span><span class="tech-tag">Jinja2</span><span class="tech-tag">python-docx</span><span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-featured data-tags="automation genai">
+      <img class="project-thumb" src="images/projects/fullstack-crm.webp" alt="CRM deal pipeline board with deal health scores across stages" width="800" height="500" loading="lazy" decoding="async">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-automation">Automation</span>
           <span class="project-tag tag-genai">GenAI</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/ara-5/AI-Sales-Lead-Conversion-Automation" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="LeadFlow AI on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+          <a href="https://github.com/ara-5/fullstack-crm" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Full-Stack CRM Platform on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+          <a href="https://fullstack-crm-cyan.vercel.app" target="_blank" rel="noopener" class="project-link" title="Live Demo" aria-label="Full-Stack CRM Platform live demo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
         </div>
       </div>
       <div class="project-body">
-        <div class="project-metric">⚡ 8 live Zaps · lead → booked appointment in ~14 min (test mode)</div>
-        <div class="project-title">LeadFlow AI — Sales Lead Conversion Automation</div>
-        <div class="project-desc">AI lead capture, qualification and follow-up automation for UAE real estate agencies, clinics and SMEs. Leads are captured, normalised and de-duplicated, scored by AI with a stated reason, synced to a CRM, and given a personalised follow-up that a human approves before sending. Guardrails treat customer text as data (prompt-injection tested), reject invented budgets, and fail safe to human review.</div>
+        <div class="project-metric">🔗 HMAC-signed webhooks · AI agent requires approval before writes</div>
+        <h3 class="project-title">Full-Stack CRM Platform</h3>
+        <div class="project-desc">Production CRM with contact/company management, a drag-and-drop deal pipeline, role-based access, and REST API with HMAC-signed, retry-safe webhooks. Optional AI layer adds deal-insight summarization and an agentic assistant that requires explicit user approval before any data modification.</div>
         <div class="project-tech">
-          <span class="tech-tag">Zapier</span><span class="tech-tag">AI by Zapier</span><span class="tech-tag">Google Sheets</span><span class="tech-tag">Gmail</span><span class="tech-tag">Code Steps</span>
+          <span class="tech-tag">Next.js</span><span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">PostgreSQL</span><span class="tech-tag">Prisma</span><span class="tech-tag">Claude API</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-featured data-tags="genai automation">
+      <img class="project-thumb" src="images/projects/llmops.webp" alt="LLMOps overview with request, latency, cost and token metrics for a Claude-powered assistant" width="800" height="500" loading="lazy" decoding="async">
+      <div class="project-header">
+        <div class="project-tags">
+          <span class="project-tag tag-genai">GenAI</span>
+          <span class="project-tag tag-automation">Automation</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/ara-5/Production-LLMOps-Platform" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Production LLMOps Platform on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-metric">📊 p50/p95/p99 latency · cost tracking · LLM-as-judge</div>
+        <h3 class="project-title">Production LLMOps Platform</h3>
+        <div class="project-desc">Self-hosted observability and regression-testing platform for Claude-powered apps — tracing, cost/latency/token metrics, and an LLM-as-judge evaluation engine that gates prompt changes against statistical baselines before they ship.</div>
+        <div class="project-tech">
+          <span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">React</span><span class="tech-tag">Claude API</span><span class="tech-tag">Docker</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-tags="security genai">
+      <div class="project-header">
+        <div class="project-tags">
+          <span class="project-tag tag-security">Security</span>
+          <span class="project-tag tag-genai">GenAI</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/ara-5/AI-Security-Gateway" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="AI Security Gateway on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+          <a href="https://ara-5.github.io/AI-Security-Gateway/" target="_blank" rel="noopener" class="project-link" title="Live Demo" aria-label="AI Security Gateway live demo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-metric">🛡️ 96.9% held-out recall · 0% FPR · cuts LLM compromise 90.8%→19.7%</div>
+        <h3 class="project-title">AI Security Gateway</h3>
+        <div class="project-desc">Security middleware between users and LLMs — detects prompt injection, jailbreaks, system-prompt leakage, PII, toxicity, and malicious tool calls in real time, then allows, flags, sanitizes, or blocks with a full audit log.</div>
+        <div class="project-tech">
+          <span class="tech-tag">FastAPI</span><span class="tech-tag">Python</span>
+          <span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-tags="genai">
+      <div class="project-header">
+        <div class="project-tags"><span class="project-tag tag-genai">GenAI</span></div>
+        <div class="project-links">
+          <a href="https://github.com/ara-5/Enterprise-Agentic-RAG-Platform" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Enterprise Agentic RAG Platform on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-metric">🎯 Faithfulness 0.91 · Relevancy 0.88</div>
+        <h3 class="project-title">Enterprise Agentic RAG Platform</h3>
+        <div class="project-desc">Production-grade RAG system with a LangGraph agentic loop, hybrid BM25+FAISS retrieval, Reciprocal Rank Fusion, 2-stage cross-encoder reranking, and Corrective RAG with web search fallback. RAGAs CI/CD quality gate included.</div>
+        <div class="project-tech">
+          <span class="tech-tag">LangGraph</span><span class="tech-tag">FAISS</span><span class="tech-tag">BM25</span>
+          <span class="tech-tag">FastAPI</span><span class="tech-tag">Docker</span><span class="tech-tag">RAGAs</span>
         </div>
       </div>
     </article>
@@ -928,7 +1081,7 @@
       </div>
       <div class="project-body">
         <div class="project-metric">⚔️ 11 attack categories · full campaigns in seconds · CI regression gate</div>
-        <div class="project-title">AgentShield — AI Agent Red-Team Platform</div>
+        <h3 class="project-title">AgentShield — AI Agent Red-Team Platform</h3>
         <div class="project-desc">Autonomous red-team platform that builds an intentionally vulnerable multi-agent target, then attacks it with a closed-loop agentic engine — Attack → Evidence → Impact → Remediation → Regression Test. Covers prompt injection, RAG/memory/tool poisoning, MCP attacks, and agent-to-agent exploits, with a live security-scorecard dashboard and a GitHub Action that gates CI on regressions.</div>
         <div class="project-tech">
           <span class="tech-tag">FastAPI</span><span class="tech-tag">LangGraph</span>
@@ -948,11 +1101,30 @@
       </div>
       <div class="project-body">
         <div class="project-metric">🔐 p50 243ms · p95 563ms @ 69 req/s throughput</div>
-        <div class="project-title">AegisAI — Zero-Trust Runtime Security Gateway</div>
+        <h3 class="project-title">AegisAI — Zero-Trust Runtime Security Gateway</h3>
         <div class="project-desc">Runtime security layer between AI agents and their resources — verified agent identity, policy-as-code access control via OPA/Rego, prompt-injection and behavioral anomaly detection, and a human-approval escalation path for high-risk actions. Full observability stack with OpenTelemetry, Prometheus, and Grafana.</div>
         <div class="project-tech">
           <span class="tech-tag">FastAPI</span><span class="tech-tag">OPA/Rego</span>
           <span class="tech-tag">Redis</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Grafana</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card" data-tags="security">
+      <div class="project-header">
+        <div class="project-tags">
+          <span class="project-tag tag-security">Security</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/ara-5/Autonomous-Boundary-Discovery" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Autonomous Boundary Discovery on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-metric">🔬 5-task benchmark · 20 seeds · scored against published active-learning baselines</div>
+        <h3 class="project-title">Autonomous Boundary Discovery</h3>
+        <div class="project-desc">Benchmark and audit toolkit that finds where a black-box detector goes blind, using only safe experiments. An agent learns a readable blind-spot rule, runs a paired-intervention shortcut test and identifies missing variables — evaluated on an IEEE-14 power-grid bad-data detector and real KDD Cup 99 / UNSW-NB15 intrusion data, including withheld conditions. Defensive and simulation-only, with an honest scorecard showing where baselines win.</div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">SciPy</span><span class="tech-tag">pandapower</span><span class="tech-tag">pytest</span>
         </div>
       </div>
     </article>
@@ -964,17 +1136,15 @@
           <span class="project-tag tag-genai">GenAI</span>
         </div>
         <div class="project-links">
-          <a href="https://github.com/ara-5/fullstack-crm" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Full-Stack CRM Platform on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
-          <a href="https://fullstack-crm-cyan.vercel.app" target="_blank" rel="noopener" class="project-link" title="Live Demo" aria-label="Full-Stack CRM Platform live demo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+          <a href="https://github.com/ara-5/AI-Sales-Lead-Conversion-Automation" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="LeadFlow AI on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
         </div>
       </div>
       <div class="project-body">
-        <div class="project-metric">🔗 HMAC-signed webhooks · AI agent requires approval before writes</div>
-        <div class="project-title">Full-Stack CRM Platform</div>
-        <div class="project-desc">Production CRM with contact/company management, a drag-and-drop deal pipeline, role-based access, and REST API with HMAC-signed, retry-safe webhooks. Optional AI layer adds deal-insight summarization and an agentic assistant that requires explicit user approval before any data modification.</div>
+        <div class="project-metric">⚡ 8 live Zaps · lead → booked appointment in ~14 min (test mode)</div>
+        <h3 class="project-title">LeadFlow AI — Sales Lead Conversion Automation</h3>
+        <div class="project-desc">AI lead capture, qualification and follow-up automation for UAE real estate agencies, clinics and SMEs. Leads are captured, normalised and de-duplicated, scored by AI with a stated reason, synced to a CRM, and given a personalised follow-up that a human approves before sending. Guardrails treat customer text as data (prompt-injection tested), reject invented budgets, and fail safe to human review.</div>
         <div class="project-tech">
-          <span class="tech-tag">Next.js</span><span class="tech-tag">TypeScript</span>
-          <span class="tech-tag">PostgreSQL</span><span class="tech-tag">Prisma</span><span class="tech-tag">Claude API</span>
+          <span class="tech-tag">Zapier</span><span class="tech-tag">AI by Zapier</span><span class="tech-tag">Google Sheets</span><span class="tech-tag">Gmail</span><span class="tech-tag">Code Steps</span>
         </div>
       </div>
     </article>
@@ -991,7 +1161,7 @@
       </div>
       <div class="project-body">
         <div class="project-metric">📚 Double-entry accounting · 7 role-based access tiers</div>
-        <div class="project-title">Trading ERP Platform</div>
+        <h3 class="project-title">Trading ERP Platform</h3>
         <div class="project-desc">Full-stack ERP for trading companies unifying sales/CRM, purchasing, multi-warehouse inventory with weighted-average costing, and double-entry accounting with bank reconciliation. Includes HR/payroll and an optional Claude-powered copilot for business queries and bill data extraction.</div>
         <div class="project-tech">
           <span class="tech-tag">Next.js</span><span class="tech-tag">NestJS</span>
@@ -1012,72 +1182,11 @@
       </div>
       <div class="project-body">
         <div class="project-metric">🤝 99.7% of theoretical max information transfer, validated across seeds</div>
-        <div class="project-title">Multi-Agent Reinforcement Learning System</div>
+        <h3 class="project-title">Multi-Agent Reinforcement Learning System</h3>
         <div class="project-desc">Cooperative, competitive, and emergent-communication multi-agent RL across three PettingZoo environments, trained with PPO. An explicit information-bottleneck architecture and mutual-information auxiliary loss let agents learn a real communication protocol — validated with multi-seed runs, not just a rising reward curve.</div>
         <div class="project-tech">
           <span class="tech-tag">PettingZoo</span><span class="tech-tag">Stable-Baselines3</span>
           <span class="tech-tag">PPO</span><span class="tech-tag">Python</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card" data-tags="security genai">
-      <div class="project-header">
-        <div class="project-tags">
-          <span class="project-tag tag-security">Security</span>
-          <span class="project-tag tag-genai">GenAI</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/ara-5/AI-Security-Gateway" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="AI Security Gateway on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
-          <a href="https://ara-5.github.io/AI-Security-Gateway/" target="_blank" rel="noopener" class="project-link" title="Live Demo" aria-label="AI Security Gateway live demo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-metric">🛡️ 100% recall · 0% FPR · cuts LLM compromise 90.8%→19.7%</div>
-        <div class="project-title">AI Security Gateway</div>
-        <div class="project-desc">Security middleware between users and LLMs — detects prompt injection, jailbreaks, system-prompt leakage, PII, toxicity, and malicious tool calls in real time, then allows, flags, sanitizes, or blocks with a full audit log.</div>
-        <div class="project-tech">
-          <span class="tech-tag">FastAPI</span><span class="tech-tag">Python</span>
-          <span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card" data-tags="genai">
-      <div class="project-header">
-        <div class="project-tags"><span class="project-tag tag-genai">GenAI</span></div>
-        <div class="project-links">
-          <a href="https://github.com/ara-5/Enterprise-Agentic-RAG-Platform" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Enterprise Agentic RAG Platform on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-metric">🎯 Faithfulness 0.91 · Relevancy 0.88</div>
-        <div class="project-title">Enterprise Agentic RAG Platform</div>
-        <div class="project-desc">Production-grade RAG system with a LangGraph agentic loop, hybrid BM25+FAISS retrieval, Reciprocal Rank Fusion, 2-stage cross-encoder reranking, and Corrective RAG with web search fallback. RAGAs CI/CD quality gate included.</div>
-        <div class="project-tech">
-          <span class="tech-tag">LangGraph</span><span class="tech-tag">FAISS</span><span class="tech-tag">BM25</span>
-          <span class="tech-tag">FastAPI</span><span class="tech-tag">Docker</span><span class="tech-tag">RAGAs</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card" data-tags="genai automation">
-      <div class="project-header">
-        <div class="project-tags">
-          <span class="project-tag tag-genai">GenAI</span>
-          <span class="project-tag tag-automation">Automation</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/ara-5/Production-LLMOps-Platform" target="_blank" rel="noopener" class="project-link" title="View on GitHub" aria-label="Production LLMOps Platform on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-metric">📊 p50/p95/p99 latency · cost tracking · LLM-as-judge</div>
-        <div class="project-title">Production LLMOps Platform</div>
-        <div class="project-desc">Self-hosted observability and regression-testing platform for Claude-powered apps — tracing, cost/latency/token metrics, and an LLM-as-judge evaluation engine that gates prompt changes against statistical baselines before they ship.</div>
-        <div class="project-tech">
-          <span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span>
-          <span class="tech-tag">React</span><span class="tech-tag">Claude API</span><span class="tech-tag">Docker</span>
         </div>
       </div>
     </article>
@@ -1090,7 +1199,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-title">Azure Enterprise Agentic AI Platform</div>
+        <h3 class="project-title">Azure Enterprise Agentic AI Platform</h3>
         <div class="project-desc">Enterprise-grade Agentic RAG on Azure OpenAI + Azure AI Search with Semantic Kernel routing, zero-trust identity via Entra ID and Managed Identity, and Bicep/GitHub Actions IaC with an automated quality gate on groundedness and relevance.</div>
         <div class="project-tech">
           <span class="tech-tag">Semantic Kernel</span><span class="tech-tag">Azure OpenAI</span>
@@ -1111,7 +1220,7 @@
       </div>
       <div class="project-body">
         <div class="project-metric">⚡ 5-agent consensus · patches + reports in under 60s</div>
-        <div class="project-title">CodeSentinel — Multi-Agent Code Security Review</div>
+        <h3 class="project-title">CodeSentinel — Multi-Agent Code Security Review</h3>
         <div class="project-desc">Five specialized AI agents debate and reach consensus to identify vulnerabilities in code, then auto-generate secure patches and professional security reports across multiple formats.</div>
         <div class="project-tech">
           <span class="tech-tag">Google ADK</span><span class="tech-tag">Gemini</span>
@@ -1132,7 +1241,7 @@
       </div>
       <div class="project-body">
         <div class="project-metric">🧠 Zero-dependency · Offline-first · Graph-RAG</div>
-        <div class="project-title">Mind MRI — Agent Second Brain</div>
+        <h3 class="project-title">Mind MRI — Agent Second Brain</h3>
         <div class="project-desc">Zero-dependency, offline-first Graph-RAG memory core and REST API server for autonomous AI agents. Features vector-like TF-IDF semantic search, exponential time-decay relevance scoring, and an interactive D3.js knowledge-graph visualizer — persistent, queryable memory built for production agent pipelines.</div>
         <div class="project-tech">
           <span class="tech-tag">Node.js</span><span class="tech-tag">Graph-RAG</span>
@@ -1152,7 +1261,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-title">TrustMesh — SIM-Swap Fraud Defense</div>
+        <h3 class="project-title">TrustMesh — SIM-Swap Fraud Defense</h3>
         <div class="project-desc">Real-time fraud defense engine using telecom CAMARA network APIs and n8n-orchestrated AI agents to detect and stop SIM-swap attacks before MENA digital payments complete, applying risk-based step-up authentication.</div>
         <div class="project-tech">
           <span class="tech-tag">n8n</span><span class="tech-tag">Groq/Llama 3.3</span>
@@ -1172,7 +1281,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-title">SOC Automation Toolkit</div>
+        <h3 class="project-title">SOC Automation Toolkit</h3>
         <div class="project-desc">CLI that parses security logs (SSH auth, CSV, JSON, syslog), detects brute-force and port-scan patterns, enriches alerts via VirusTotal/AbuseIPDB/GeoIP, and generates AI-summarized reports — treating log data as untrusted input to prevent prompt injection.</div>
         <div class="project-tech">
           <span class="tech-tag">Python</span><span class="tech-tag">Claude API</span>
@@ -1193,7 +1302,7 @@
       </div>
       <div class="project-body">
         <div class="project-metric">📞 Voice AI cold-calling · booking, zero human intervention</div>
-        <div class="project-title">SunPeak — AI Customer Acquisition Pipeline</div>
+        <h3 class="project-title">SunPeak — AI Customer Acquisition Pipeline</h3>
         <div class="project-desc">End-to-end AI SDR for a solar company — a RAG-backed qualification chatbot hands off to an AI voice agent that cold-calls leads and books meetings, with a live dashboard tracking booking rate and call quality.</div>
         <div class="project-tech">
           <span class="tech-tag">Claude</span><span class="tech-tag">VAPI</span>
@@ -1208,10 +1317,13 @@
           <span class="project-tag tag-genai">GenAI</span>
           <span class="project-tag tag-automation">Automation</span>
         </div>
+        <div class="project-links">
+          <span class="project-private" title="Private repository — code walkthrough available on request"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Private</span>
+        </div>
       </div>
       <div class="project-body">
         <div class="project-metric">🛎️ Pilot-ready · multi-tenant</div>
-        <div class="project-title">Customer Engagement AI</div>
+        <h3 class="project-title">Customer Engagement AI</h3>
         <div class="project-desc">Automates customer intake for trade businesses (plumbing, HVAC, electrical) — answers missed calls, texts, and website chats, qualifies leads with structured questions, and books appointments directly, escalating to a human only when uncertain.</div>
         <div class="project-tech">
           <span class="tech-tag">TypeScript</span><span class="tech-tag">Claude API</span>
@@ -1228,7 +1340,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-title">AI Operations Assistant</div>
+        <h3 class="project-title">AI Operations Assistant</h3>
         <div class="project-desc">Multi-agent business intelligence system routing questions through a Manager → Research → Analysis → Report pipeline using LangGraph StateGraph and Claude Sonnet. Real-time SSE streaming, Azure-ready Docker deployment.</div>
         <div class="project-tech">
           <span class="tech-tag">LangGraph</span><span class="tech-tag">Claude Sonnet</span>
@@ -1249,7 +1361,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-title">AI Content Brief Workflow</div>
+        <h3 class="project-title">AI Content Brief Workflow</h3>
         <div class="project-desc">Browser-based four-stage chained LLM pipeline — Intent Analysis → Outline → Brief Drafting → Quality Scoring. XSS-safe output, CSP restricted to api.anthropic.com, secure API key management.</div>
         <div class="project-tech">
           <span class="tech-tag">JavaScript</span><span class="tech-tag">Anthropic API</span>
@@ -1269,7 +1381,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-title">Automated Cyber Threat Intelligence Feed</div>
+        <h3 class="project-title">Automated Cyber Threat Intelligence Feed</h3>
         <div class="project-desc">Zero-cost platform aggregating 9 RSS feeds (~72 articles/day) with MITRE ATT&amp;CK auto-tagging, Groq/Llama 3 AI briefings, severity scoring, and daily automated distribution. Free REST API via GitHub Pages.</div>
         <div class="project-tech">
           <span class="tech-tag">Python</span><span class="tech-tag">Groq/Llama 3</span>
@@ -1284,9 +1396,12 @@
           <span class="project-tag tag-automation">Automation</span>
           <span class="project-tag tag-genai">GenAI</span>
         </div>
+        <div class="project-links">
+          <span class="project-private" title="Private repository — code walkthrough available on request"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Private</span>
+        </div>
       </div>
       <div class="project-body">
-        <div class="project-title">AI Digital Product Pipeline</div>
+        <h3 class="project-title">AI Digital Product Pipeline</h3>
         <div class="project-desc">End-to-end zero-cost AI pipeline: trend research → content generation → PDF export → Gumroad publish → social scheduling → email sequences. One command, fully automated. Bundle auto-generation after 3 products in a niche.</div>
         <div class="project-tech">
           <span class="tech-tag">Node.js</span><span class="tech-tag">Gemini API</span>
@@ -1301,10 +1416,13 @@
           <span class="project-tag tag-nlp">NLP</span>
           <span class="project-tag tag-security">Security</span>
         </div>
+        <div class="project-links">
+          <span class="project-private" title="Private repository — code walkthrough available on request"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Private</span>
+        </div>
       </div>
       <div class="project-body">
         <div class="project-metric">🎯 ~98% accuracy on open-source datasets</div>
-        <div class="project-title">AI-Powered Phishing Email Detector</div>
+        <h3 class="project-title">AI-Powered Phishing Email Detector</h3>
         <div class="project-desc">Tri-class phishing detection (legitimate / human-phishing / AI-generated) using DistilBERT with dual-threshold decision strategy. SHAP + LIME explainability for analyst trust. Basis of IEEE publication.</div>
         <div class="project-tech">
           <span class="tech-tag">DistilBERT</span><span class="tech-tag">Transformers</span>
@@ -1316,9 +1434,12 @@
     <article class="project-card" data-tags="rl">
       <div class="project-header">
         <div class="project-tags"><span class="project-tag tag-rl">Reinforcement Learning</span></div>
+        <div class="project-links">
+          <span class="project-private" title="Private repository — code walkthrough available on request"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Private</span>
+        </div>
       </div>
       <div class="project-body">
-        <div class="project-title">DungeonRL — Adaptive AI Dungeon Crawler</div>
+        <h3 class="project-title">DungeonRL — Adaptive AI Dungeon Crawler</h3>
         <div class="project-desc">Procedurally generated dungeon crawler with a PPO RL agent performing Dynamic Difficulty Adjustment in real time. Agent reads live telemetry every 10s and adjusts enemy stats. Same DDA concept as Resident Evil 4 and Left 4 Dead.</div>
         <div class="project-tech">
           <span class="tech-tag">PPO</span><span class="tech-tag">Gymnasium</span>
@@ -1333,9 +1454,12 @@
           <span class="project-tag tag-rl">Reinforcement Learning</span>
           <span class="project-tag tag-genai">GenAI</span>
         </div>
+        <div class="project-links">
+          <span class="project-private" title="Private repository — code walkthrough available on request"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Private</span>
+        </div>
       </div>
       <div class="project-body">
-        <div class="project-title">LifeForge — AI Life Simulation Game</div>
+        <h3 class="project-title">LifeForge — AI Life Simulation Game</h3>
         <div class="project-desc">Text-based life simulator in Godot 4.3 with Q-Learning NPCs, Gemini Pro LLM narrative generation, dynamic economy via Ornstein-Uhlenbeck processes and Markov chains, Firebase cloud saves, and AdMob monetisation.</div>
         <div class="project-tech">
           <span class="tech-tag">Q-Learning</span><span class="tech-tag">Godot 4.3</span>
@@ -1350,11 +1474,12 @@
           <span class="project-tag tag-automation">Automation</span>
         </div>
         <div class="project-links">
+          <span class="project-private" title="Private repository — code walkthrough available on request"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Private</span>
           <a href="https://ai-timetable-scheduler-olive.vercel.app/landing.html" target="_blank" rel="noopener" class="project-link" title="Live Demo" aria-label="AI Timetable Optimization Engine live demo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
         </div>
       </div>
       <div class="project-body">
-        <div class="project-title">AI Timetable Optimization Engine</div>
+        <h3 class="project-title">AI Timetable Optimization Engine</h3>
         <div class="project-desc">Constraint-based scheduling engine using Google OR-Tools, with a full SaaS frontend and FastAPI backend. Live on Vercel.</div>
         <div class="project-tech">
           <span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span>
@@ -1363,6 +1488,9 @@
       </div>
     </article>
 
+  </div>
+  <div class="projects-more" id="projects-more">
+    <button type="button" class="btn-secondary" id="projects-toggle" aria-controls="projects-grid" aria-expanded="false">Show all projects</button>
   </div>
 </section>
 
@@ -1567,7 +1695,8 @@ resize();
 window.addEventListener('resize', () => { resize(); initNodes(); });
 
 function initNodes() {
-  const count = Math.floor((W * H) / 14000);
+  // Pair checks grow with count², so cap it for large screens.
+  const count = Math.min(110, Math.floor((W * H) / 14000));
   nodes = Array.from({ length: count }, () => ({
     x: Math.random() * W, y: Math.random() * H,
     vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
@@ -1580,15 +1709,16 @@ initNodes();
 let mouseX = W / 2, mouseY = H / 2;
 canvas.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
 
+let heroVisible = true, rafId = null;
 function draw() {
   ctx.clearRect(0, 0, W, H);
-  const DIST = 140;
+  const DIST = 140, DIST2 = DIST * DIST;
   for (let i = 0; i < nodes.length; i++) {
     const a = nodes[i];
     // Subtle mouse attraction
     const dx = mouseX - a.x, dy = mouseY - a.y;
     const mdist = Math.sqrt(dx*dx + dy*dy);
-    if (mdist < 200) {
+    if (mdist < 200 && mdist > 0) {
       a.vx += dx / mdist * 0.01;
       a.vy += dy / mdist * 0.01;
     }
@@ -1606,8 +1736,9 @@ function draw() {
     for (let j = i + 1; j < nodes.length; j++) {
       const b = nodes[j];
       const ddx = a.x - b.x, ddy = a.y - b.y;
-      const d = Math.sqrt(ddx*ddx + ddy*ddy);
-      if (d < DIST) {
+      const d2 = ddx*ddx + ddy*ddy;
+      if (d2 < DIST2) {
+        const d = Math.sqrt(d2);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
         ctx.strokeStyle = `rgba(0,212,255,${0.15 * (1 - d/DIST)})`;
@@ -1616,15 +1747,21 @@ function draw() {
       }
     }
   }
-  if (!prefersReducedMotion) requestAnimationFrame(draw);
+  rafId = (heroVisible && !document.hidden) ? requestAnimationFrame(draw) : null;
 }
-if (!prefersReducedMotion) draw();
+function resumeParticles() {
+  if (!prefersReducedMotion && heroVisible && !document.hidden && !rafId) rafId = requestAnimationFrame(draw);
+}
+new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; resumeParticles(); }).observe(canvas);
+document.addEventListener('visibilitychange', resumeParticles);
+resumeParticles();
 
 // ── TYPED TEXT ───────────────────────────────────────────────────────────────
 const lines = [
   'Building Agentic AI Systems.',
   'RAG · LangGraph · LLM Security.',
   'AI Red Teaming & Adversarial Testing.',
+  'AI Governance, Risk & Compliance.',
   'From architecture to deployment.',
 ];
 const el = document.getElementById('typed-text');
@@ -1694,26 +1831,52 @@ document.querySelectorAll('.mobile-link').forEach(link => {
   });
 });
 
-// ── PROJECT FILTER ───────────────────────────────────────────────────────────
+// ── PROJECT FILTER + SHOW ALL ────────────────────────────────────────────────
+const allCards = [...document.querySelectorAll('.project-card')];
+const projectsMore = document.getElementById('projects-more');
+const projectsToggle = document.getElementById('projects-toggle');
+let activeFilter = 'all';
+let showAllProjects = false;
+
+document.getElementById('stat-projects').textContent = allCards.length;
+
+function applyProjectFilter(animate) {
+  const collapsed = activeFilter === 'all' && !showAllProjects;
+  allCards.forEach(card => {
+    const tags = (card.dataset.tags || '').split(' ');
+    const matches = activeFilter === 'all' || tags.includes(activeFilter);
+    const show = matches && (!collapsed || card.hasAttribute('data-featured'));
+    if (!animate) { card.classList.toggle('hidden', !show); return; }
+    card.style.transition = 'opacity 0.3s, transform 0.3s';
+    if (show) {
+      card.classList.remove('hidden');
+      requestAnimationFrame(() => { card.style.opacity = '1'; card.style.transform = ''; });
+    } else {
+      card.style.opacity = '0';
+      setTimeout(() => card.classList.add('hidden'), 280);
+    }
+  });
+  projectsMore.hidden = activeFilter !== 'all';
+  projectsToggle.textContent = showAllProjects ? 'Show featured only' : `Show all ${allCards.length} projects`;
+  projectsToggle.setAttribute('aria-expanded', String(showAllProjects));
+}
+
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    document.querySelectorAll('.project-card').forEach(card => {
-      const tags = card.dataset.tags || '';
-      const show = filter === 'all' || tags.includes(filter);
-      card.style.transition = 'opacity 0.3s, transform 0.3s';
-      if (show) {
-        card.classList.remove('hidden');
-        requestAnimationFrame(() => { card.style.opacity = '1'; card.style.transform = ''; });
-      } else {
-        card.style.opacity = '0';
-        setTimeout(() => card.classList.add('hidden'), 280);
-      }
-    });
+    activeFilter = btn.dataset.filter;
+    applyProjectFilter(true);
   });
 });
+
+projectsToggle.addEventListener('click', () => {
+  showAllProjects = !showAllProjects;
+  applyProjectFilter(true);
+  if (!showAllProjects) smoothScrollTo(document.getElementById('projects'));
+});
+
+applyProjectFilter(false);
 
 // ── SCROLL FADE ──────────────────────────────────────────────────────────────
 const observer = new IntersectionObserver(entries => {
