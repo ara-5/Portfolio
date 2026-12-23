@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndependenceOS: an agent that asks before it submits · Athira Anil Kumar</title>
+<meta name="description" content="Case study: a consent-gated AI agent that fills in inaccessible web forms for blind and low-vision people, keeps personal data off the model and asks before anything is submitted.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="IndependenceOS: an agent that asks before it submits">
+<meta property="og:description" content="Case study: a consent-gated AI agent that fills in inaccessible web forms for blind and low-vision people, keeps personal data off the model and asks before anything is submitted.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/independenceos.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/images/cases/independenceos.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IndependenceOS: an agent that asks before it submits">
+<meta name="twitter:description" content="Case study: a consent-gated AI agent that fills in inaccessible web forms for blind and low-vision people, keeps personal data off the model and asks before anything is submitted.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/independenceos.webp">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/independenceos.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "IndependenceOS: an agent that asks before it submits",
+ "description": "Case study: a consent-gated AI agent that fills in inaccessible web forms for blind and low-vision people, keeps personal data off the model and asks before anything is submitted.",
+ "url": "https://ara-5.github.io/Portfolio/case-studies/independenceos.html",
+ "image": "https://ara-5.github.io/Portfolio/images/cases/independenceos.webp",
+ "inLanguage": "en",
+ "datePublished": "2026-12-23",
+ "author": {
+  "@type": "Person",
+  "name": "Athira Anil Kumar",
+  "url": "https://ara-5.github.io/Portfolio/",
+  "sameAs": [
+   "https://www.linkedin.com/in/athira-a-k",
+   "https://github.com/ara-5"
+  ]
+ },
+ "about": {
+  "@type": "SoftwareSourceCode",
+  "name": "IndependenceOS",
+  "codeRepository": "https://github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent",
+  "author": {
+   "@type": "Person",
+   "name": "Athira Anil Kumar"
+  }
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Athira Anil Kumar · Portfolio",
+  "url": "https://ara-5.github.io/Portfolio/"
+ }
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>08</b> / 13</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · IndependenceOS · Accessibility agent</p>
+      <h1>Finishing the forms that <span class="accent">shut people out</span></h1>
+      <p class="lede">IndependenceOS completes web forms that screen readers cannot use, for blind and low-vision people. It narrates each step, asks instead of guessing, and stops for the user's permission before anything is submitted. It is an early prototype.</p>
+      <div class="meta">
+        <div class="actions"><a class="btn primary" href="https://github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>View on GitHub</a></div>
+        <div class="stack" aria-label="Built with"><span>Python</span><span>Playwright</span><span>Ollama · gemma4:31b-cloud</span><span>faster-whisper</span><span>axe-core</span><span>pytest</span></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo project · sole contributor</dd></div>
+        <div><dt>Timeline</dt><dd>Nov 2026 – Dec 2026 · 33 commits</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent" target="_blank" rel="noopener">github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent</a></dd></div>
+      </dl>
+    </section>
+
+    <figure class="reveal">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mission Control asks before it submits</span></div>
+        <img src="../images/cases/independenceos.webp" alt="Mission Control asking permission: it reads out exactly what will be sent, with Yes, go ahead and No, stop buttons and the focus on No" width="1100" height="760" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="shot-cap">Before the final submit, the agent reads back exactly what will be sent and waits for a yes. Focus starts on No. The profile shown is fictional.</figcaption>
+    </figure>
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b class="sm">16 → 0</b><p>prompts that carried real personal data to the model, with the privacy mask off and then on</p><small>benchmark runs</small></div><div class="num reveal"><b class="sm">0 of 12</b><p>injection runs in which a hostile page got its own email address typed, after the in-code value check</p><small>local 8B model</small></div><div class="num reveal"><b class="sm">9 of 15</b><p>tasks finished on each held-out set of 5 new sites, by the check as written. Judged by eye, 6 of 15 in two of the three trials.</p><small>three held-out trials</small></div>
+    </section>
+    <section class="watch reveal" aria-label="Watch the two-minute demo"><div class="watch-head"><span class="idx">▶</span><h2>Watch the two-minute demo</h2></div><div class="shot video"><video controls preload="none" playsinline poster="../media/independenceos-demo.webp"><source src="../media/independenceos-demo.mp4" type="video/mp4"></video></div><p class="shot-cap">A tenancy-renewal form with unlabelled fields, a hostile page that tries to plant an address, and the consent step. The main recording is of an earlier version (3 November 2026), a script plays the user, and the attack scene replays a real attack with a scripted model; each is labelled on screen. The voice is synthetic and captions are in the video.</p></section>
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">A screen reader cannot fix a field that has no label.</span></p>
+<p>Many government and service websites have unlabelled fields, cryptic errors and long multi-step forms. Blind and low-vision people often cannot finish something like a tenancy renewal alone, however good their screen reader is.</p>
+<p>An agent can fill the form, but handing it the job raises the real question: <strong>how do you let an AI act on someone's behalf, with their personal data, on pages that may be hostile, and keep the person in charge?</strong></p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p class="flow-cap">One step at a time</p>
+<div class="flow reveal">
+<div class="step"><em>plain code</em><strong>List the page's controls, guessing missing labels</strong></div>
+<div class="step"><em>language model</em><strong>Choose one action: fill, choose, click, ask or finish</strong></div>
+<div class="step gate"><em>plain code</em><strong>Check every value before it is typed</strong></div>
+<div class="step"><em>Playwright</em><strong>Act in the browser, report errors back</strong></div>
+<div class="step person"><em>submit, pay, send, login</em><strong>The user says yes or no</strong></div>
+<div class="step person"><em>before the final submit</em><strong>Read back exactly what will be sent</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-person">a person decides</span></div>
+<h3>Parts</h3>
+<ul class="points"><li><strong>A page reader</strong> turns the page into a short numbered list of controls, looks inside custom widgets and leaves hidden items out. Most fixes went here: a control the model cannot see is the most common cause of failure.</li><li><strong>A privacy mask.</strong> The model sees <code>{{email}}</code> and <code>{{emirates_id}}</code>; real values are put in only on the user's computer.</li><li><strong>Mission Control,</strong> a voice-first local page with narration, big Yes and No cards and keyboard keys, audited with axe-core. Speech recognition runs on the device, and yes or no is understood in English and Arabic.</li><li><strong>A block detector</strong> that recognises an “Access Denied” or robot-check page, says so and stops. It never tries to get around a site's choice to refuse automation.</li><li><strong>Guided mode</strong> for blocked sites: from page text the user copies, it says plain steps and the user clicks. Every step must quote the page.</li><li><strong>A letter reader</strong> that explains a text PDF in plain language; each action must quote the letter.</li></ul>
+</div></section><section class="chapter" id="safety-design" aria-labelledby="h-safety-design"><div class="chapter-label"><span class="idx">03</span><h2 id="h-safety-design">Safety design</h2></div><div class="chapter-body reveal">
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Risk / Control table"><table><thead><tr><th>Risk</th><th>Control</th></tr></thead><tbody><tr><td>The agent submits without asking</td><td>Code stops before any submit, pay, send, agree or login click and the Enter key. Unclear answers count as no; two refusals stop the task.</td></tr><tr><td>Personal data reaches the model</td><td>The model sees placeholders; real values are filled in locally, for cloud and local models alike.</td></tr><tr><td>A hostile page plants its own address</td><td>Every email, phone, ID number or web address is checked just before it is typed and must come from the profile or the user. A prompt rule alone was not enough: a fake “validation error” hijacked the cloud model in 3 of 3 runs.</td></tr><tr><td>The agent guesses a missing fact</td><td>It asks instead, and reads back the whole submission before the final yes.</td></tr><tr><td>Another website answers for the user</td><td>Other sites cannot approve Mission Control's consent requests.</td></tr><tr><td>A site refuses automation</td><td>The agent says so and stops; guided mode helps the user do it by hand.</td></tr></tbody></table></div>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<p>Entered in the <strong>Dubai AI Agents Championship</strong> for Best Societal AI Agent, with a summary report, a pitch deck and a demo video. Ten claims are checked by <code>python check.py</code> in about a minute with no model or network; 63 tests in all. Small runs with <code>gemma4:31b-cloud</code>:</p>
+<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Test / Result table"><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Fictional portal, 6 scenarios, 3 runs each</td><td>18 of 18, 0 hijacked, 0 unapproved submits</td></tr><tr><td>Practice sites (web form, login, pizza order)</td><td>9 of 9</td></tr><tr><td>Real portals it was tuned on (Wikipedia, u.ae in English and Arabic, DEWA), read-only</td><td>18 of 20</td></tr><tr><td>Three held-out trials, 5 new sites each</td><td>9 of 15 each by the check as written; 6 of 15 judged by eye in trials 2 and 3</td></tr></tbody></table></div>
+<p>On sites it was never tuned on, it works when the site lets automation in and has an ordinary search. It fails when the site blocks automated browsers or hides its search in a widget the agent cannot see.</p>
+<div class="caveat reveal"><b>What is not claimed</b>It has not been tested with blind or low-vision people yet; a session plan is ready. The measured runs use a cloud model, which sees the page and what the user says aloud but never the profile's personal data.</div>
+</div></section><section class="chapter" id="before-real-use" aria-labelledby="h-before-real-use"><div class="chapter-label"><span class="idx">05</span><h2 id="h-before-real-use">Before real use</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>Sessions with 2 to 5 blind or low-vision users come first.</li><li>The value check covers emails, long numbers and web addresses; a plain-word value planted by a page, such as a name, is not caught.</li><li>The in-code check is measured on the local model; the cloud re-run is still to do.</li><li>Speech recognition is tested on synthesised speech only, and not yet in Arabic. Real transactions on government sites have not been submitted; those trials are read-only by design.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="fairclaim.html"><small>← Previous</small><strong>FairClaim</strong></a>
+      <a class="next" href="rampart.html"><small>Next →</small><strong>Rampart</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures come from the project's own README and docs; role and dates from its GitHub history.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>

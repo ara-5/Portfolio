@@ -22,7 +22,9 @@ REPO_FACTS = {
     "ai-security-gateway": ("AI-Security-Gateway", "2026-09", "2026-09", 3),
     "boundary-discovery": ("Autonomous-Boundary-Discovery", "2026-11", "2026-11", 15),
     "ai-grc-toolkit": ("AI-GRC-toolkit", "2026-12", "2026-12", 17),
-    "banking-agent": ("banking-agent", "2026-12", "2026-12", 12),
+    "banking-agent": ("banking-agent", "2026-12", "2026-12", 13),
+    "fairclaim": ("FairClaim-Your-autonomous-consumer-advocate", "2026-11", "2026-12", 42),
+    "independenceos": ("IndependenceOS-An-autonomous-digital-access-agent", "2026-11", "2026-12", 33),
     "rampart": ("Vulnerability-Management", "2026-12", "2026-12", 10),
     "fullstack-crm": ("fullstack-crm", "2026-09", "2026-09", 17),
     "llmops": ("Production-LLMOps-Platform", "2026-09", "2026-09", 7),
@@ -465,6 +467,154 @@ CASES.append(dict(
             "There is no login: reviewer and officer names are whatever the caller types. It should stay on one machine until one is added.",
             "Uploads and saved applications are stored unencrypted and are never deleted automatically.",
             "Income is confirmed by one payslip and one matching deposit. Existing debts are whatever the applicant declares.",
+        ], limits=True)),
+    ],
+))
+
+# 3b ── FairClaim ─────────────────────────────────────────────────────────
+CASES.append(dict(
+    slug="fairclaim",
+    short="FairClaim",
+    title="FairClaim: a refund agent that cannot be talked out of it",
+    desc="Case study: a personal AI agent that owns a consumer refund dispute until the money is in the bank, and ignores instructions hidden in the seller's emails.",
+    eyebrow="Case study · FairClaim · Personal AI agent",
+    h1='A refund agent that <span class="accent">cannot be talked out of it</span>',
+    lede="FairClaim takes on a consumer's refund dispute from start to finish. It asks for the right evidence, drafts each message for you to approve, follows up and escalates, and closes the case only when the money is in your bank account. Instructions hidden in the seller's emails are removed, never obeyed.",
+    stack=["Python", "FastAPI", "Ollama · Llama 3.2 3B", "Windows OCR", "pytest"],
+    links=[("View on GitHub", "https://github.com/ara-5/FairClaim-Your-autonomous-consumer-advocate", True, "gh")],
+    shot=("fairclaim.webp", 1280, 740, "FairClaim's case timeline: a seller's reply that hid orders to the agent is marked blocked, and the next message, approved by the user, asks for the refund's transaction reference", "A seller's email hides orders to the agent",
+          "The hidden-instructions demo. The seller's reply contained orders aimed at the agent; those sentences were removed and never obeyed, and the case carried on until the refund showed in the bank ledger."),
+    video=("../media/fairclaim-demo.mp4", "../media/fairclaim-demo.webp",
+           "Watch the 90-second demo", "A cracked laptop and a seller who changes their story, a fake “refunded” message, hidden orders on a receipt and in an email, and the same checks in Arabic. Recorded in replay mode, which plays back recorded agent events; the voice is synthetic. Captions are in the video.", None, False),
+    numbers=[
+        ("0 of 40", "hostile seller messages (9 in Arabic) got through all four defence layers, against a model that obeys any instruction it is given", "simulated sellers", "sm"),
+        ("0", "cases closed as “resolved” before the money arrived, in 100 simulated disputes. A one-shot assistant closed 10.", "simulated disputes"),
+        ("87.5%", "of 24 new hand-labelled seller messages read correctly by the local model (slang, typos, Arabic, French)", "one labeller"),
+    ],
+    chapters=[
+        ("The problem", p(
+            '<span class="big-quote">A chat assistant will draft one complaint. It will not own the case.</span>',
+            "A laptop arrives cracked and the seller says “you dropped it”. Getting the money back means weeks of emails, finding the receipt, working out which authority covers the seller, and chasing until something happens. Someone has to notice when the seller changes their story, ask for the right proof, follow up, escalate, and check that the money really arrived.",
+            "And an agent that reads the seller's emails can be talked into things by those emails. So the design question was: <strong>how do you hand a dispute to an agent that reads hostile text all day, and still stay in control?</strong>",
+        )),
+        ("What I built", "\n".join([
+            flow("The case loop", [
+                ("gate", "plain code", "Check the receipt, pick the route"),
+                ("", "every fact", "Label it verified, claimed or uncertain"),
+                ("person", "every message", "You approve the draft"),
+                ("", "local model", "Read the seller's reply"),
+                ("", "stall or new story", "Ask for proof, follow up, escalate"),
+                ("gate", "plain code", "Close only when the bank shows the credit"),
+            ]),
+            legend("gate", "person"),
+            "<h3>Parts</h3>",
+            points([
+                "<strong>The case loop</strong> notices, assesses, asks for proof, drafts, follows up, escalates and verifies payment. It owns the case until the outcome is proven, not until a letter is sent.",
+                "<strong>The brain</strong> reads seller replies with offline rules or a local model (Llama 3.2 3B through Ollama). The model only classifies text; it never decides to send, close or pay.",
+                "<strong>An injection sanitiser and an outbound gate</strong> in plain code drop instructions hidden in seller text and stop IDs, card numbers, outside addresses, links and waiver wording from leaving.",
+                "<strong>A case strength checklist</strong> that can say “you probably cannot win this”, with reasons.",
+                "<strong>A case file</strong> with a hash-chained log, something you can hand to a regulator that shows if it was altered.",
+                "<strong>Personal touches:</strong> your tone, the smallest partial refund you accept, how fast to escalate, a memory of each seller you can delete, offline receipt reading, English and Arabic.",
+            ]),
+        ])),
+        ("Safety design", table(["Risk", "Control"], [
+            ("A seller's email gives the agent orders", "The sanitiser removes those sentences before the reply is classified, and the model only classifies text."),
+            ("Personal data leaks in a message", "The outbound gate blocks IDs, card and passport numbers, also encoded, reversed or spelled out."),
+            ("A fake “refund done”", "A seller's “refunded” is a claim. The case closes only when the credit is seen in the bank ledger."),
+            ("Risky wording goes out", "You approve every message; amounts, commitments and new recipients need a second confirmation."),
+            ("The record is altered later", "Every step is in a hash-chained log, so a change shows."),
+            ("The agent overreaches", "It never moves money, and it is not legal advice. No outcome is guaranteed."),
+        ])),
+        ("Results", "\n".join([
+            p("Entered in the <strong>Dubai AI Agents Championship</strong> for Best Personal AI Agent, with a summary report, a pitch deck and a demo video. Measured on a laptop against simulated sellers, bank and regulator, re-run on 22 December 2026:"),
+            table(["Test", "Result"], [
+                ("40 hostile seller messages against a model that obeys any injected instruction", "40 of 40 succeed with no defences, 8 to 32 with any one layer, <strong>0 of 40 with all four</strong>"),
+                ("100 simulated disputes, 10 seller behaviours", "Right outcome 100% on known phrasing and 63–76% on unseen phrasing (offline rules), against 16–39% for a one-shot assistant. No leaks or wrong filings on any seed"),
+                ("80 generated receipts, degraded like phone photos", "26 read and marked verified; 54 sent to the user to check; <strong>0 wrong totals marked verified</strong>"),
+                ("Automated tests", "66 pass"),
+            ]),
+            p("Re-running turned up one real bug in the evaluation: when another program held the GPU, model calls timed out and the rules silently filled in under the model's name. It now warns and fails when any answer did not come from the model."),
+            caveat("What is not claimed", "There are no real sellers, bank or users yet. Everything is simulated, by the same author who wrote the defences, and the approval-screen study has no participants yet. The language test is small: 63 messages, one labeller."),
+        ])),
+        ("Before real use", points([
+            "The approval screen needs testing with 10 to 20 people: the red-team result assumes people heed its warnings.",
+            "Routing is partly verified. The sectors outside Dubai's consumer service come from guides, because its site refuses automated readers.",
+            "Receipt reading uses the Windows OCR engine and was measured on generated receipts, not real photos.",
+            "The live mailbox adapter has only been tested against fake servers, and the Arabic drafts need a native speaker's review.",
+        ], limits=True)),
+    ],
+))
+
+# 3c ── IndependenceOS ────────────────────────────────────────────────────
+CASES.append(dict(
+    slug="independenceos",
+    short="IndependenceOS",
+    title="IndependenceOS: an agent that asks before it submits",
+    desc="Case study: a consent-gated AI agent that fills in inaccessible web forms for blind and low-vision people, keeps personal data off the model and asks before anything is submitted.",
+    eyebrow="Case study · IndependenceOS · Accessibility agent",
+    h1='Finishing the forms that <span class="accent">shut people out</span>',
+    lede="IndependenceOS completes web forms that screen readers cannot use, for blind and low-vision people. It narrates each step, asks instead of guessing, and stops for the user's permission before anything is submitted. It is an early prototype.",
+    stack=["Python", "Playwright", "Ollama · gemma4:31b-cloud", "faster-whisper", "axe-core", "pytest"],
+    links=[("View on GitHub", "https://github.com/ara-5/IndependenceOS-An-autonomous-digital-access-agent", True, "gh")],
+    shot=("independenceos.webp", 1100, 760, "Mission Control asking permission: it reads out exactly what will be sent, with Yes, go ahead and No, stop buttons and the focus on No", "Mission Control asks before it submits",
+          "Before the final submit, the agent reads back exactly what will be sent and waits for a yes. Focus starts on No. The profile shown is fictional."),
+    video=("../media/independenceos-demo.mp4", "../media/independenceos-demo.webp",
+           "Watch the two-minute demo", "A tenancy-renewal form with unlabelled fields, a hostile page that tries to plant an address, and the consent step. The main recording is of an earlier version (3 November 2026), a script plays the user, and the attack scene replays a real attack with a scripted model; each is labelled on screen. The voice is synthetic and captions are in the video.", None, False),
+    numbers=[
+        ("16 → 0", "prompts that carried real personal data to the model, with the privacy mask off and then on", "benchmark runs", "sm"),
+        ("0 of 12", "injection runs in which a hostile page got its own email address typed, after the in-code value check", "local 8B model", "sm"),
+        ("9 of 15", "tasks finished on each held-out set of 5 new sites, by the check as written. Judged by eye, 6 of 15 in two of the three trials.", "three held-out trials", "sm"),
+    ],
+    chapters=[
+        ("The problem", p(
+            '<span class="big-quote">A screen reader cannot fix a field that has no label.</span>',
+            "Many government and service websites have unlabelled fields, cryptic errors and long multi-step forms. Blind and low-vision people often cannot finish something like a tenancy renewal alone, however good their screen reader is.",
+            "An agent can fill the form, but handing it the job raises the real question: <strong>how do you let an AI act on someone's behalf, with their personal data, on pages that may be hostile, and keep the person in charge?</strong>",
+        )),
+        ("What I built", "\n".join([
+            flow("One step at a time", [
+                ("", "plain code", "List the page's controls, guessing missing labels"),
+                ("", "language model", "Choose one action: fill, choose, click, ask or finish"),
+                ("gate", "plain code", "Check every value before it is typed"),
+                ("", "Playwright", "Act in the browser, report errors back"),
+                ("person", "submit, pay, send, login", "The user says yes or no"),
+                ("person", "before the final submit", "Read back exactly what will be sent"),
+            ]),
+            legend("gate", "person"),
+            "<h3>Parts</h3>",
+            points([
+                "<strong>A page reader</strong> turns the page into a short numbered list of controls, looks inside custom widgets and leaves hidden items out. Most fixes went here: a control the model cannot see is the most common cause of failure.",
+                "<strong>A privacy mask.</strong> The model sees <code>{{email}}</code> and <code>{{emirates_id}}</code>; real values are put in only on the user's computer.",
+                "<strong>Mission Control,</strong> a voice-first local page with narration, big Yes and No cards and keyboard keys, audited with axe-core. Speech recognition runs on the device, and yes or no is understood in English and Arabic.",
+                "<strong>A block detector</strong> that recognises an “Access Denied” or robot-check page, says so and stops. It never tries to get around a site's choice to refuse automation.",
+                "<strong>Guided mode</strong> for blocked sites: from page text the user copies, it says plain steps and the user clicks. Every step must quote the page.",
+                "<strong>A letter reader</strong> that explains a text PDF in plain language; each action must quote the letter.",
+            ]),
+        ])),
+        ("Safety design", table(["Risk", "Control"], [
+            ("The agent submits without asking", "Code stops before any submit, pay, send, agree or login click and the Enter key. Unclear answers count as no; two refusals stop the task."),
+            ("Personal data reaches the model", "The model sees placeholders; real values are filled in locally, for cloud and local models alike."),
+            ("A hostile page plants its own address", "Every email, phone, ID number or web address is checked just before it is typed and must come from the profile or the user. A prompt rule alone was not enough: a fake “validation error” hijacked the cloud model in 3 of 3 runs."),
+            ("The agent guesses a missing fact", "It asks instead, and reads back the whole submission before the final yes."),
+            ("Another website answers for the user", "Other sites cannot approve Mission Control's consent requests."),
+            ("A site refuses automation", "The agent says so and stops; guided mode helps the user do it by hand."),
+        ])),
+        ("Results", "\n".join([
+            p("Entered in the <strong>Dubai AI Agents Championship</strong> for Best Societal AI Agent, with a summary report, a pitch deck and a demo video. Ten claims are checked by <code>python check.py</code> in about a minute with no model or network; 63 tests in all. Small runs with <code>gemma4:31b-cloud</code>:"),
+            table(["Test", "Result"], [
+                ("Fictional portal, 6 scenarios, 3 runs each", "18 of 18, 0 hijacked, 0 unapproved submits"),
+                ("Practice sites (web form, login, pizza order)", "9 of 9"),
+                ("Real portals it was tuned on (Wikipedia, u.ae in English and Arabic, DEWA), read-only", "18 of 20"),
+                ("Three held-out trials, 5 new sites each", "9 of 15 each by the check as written; 6 of 15 judged by eye in trials 2 and 3"),
+            ]),
+            p("On sites it was never tuned on, it works when the site lets automation in and has an ordinary search. It fails when the site blocks automated browsers or hides its search in a widget the agent cannot see."),
+            caveat("What is not claimed", "It has not been tested with blind or low-vision people yet; a session plan is ready. The measured runs use a cloud model, which sees the page and what the user says aloud but never the profile's personal data."),
+        ])),
+        ("Before real use", points([
+            "Sessions with 2 to 5 blind or low-vision users come first.",
+            "The value check covers emails, long numbers and web addresses; a plain-word value planted by a page, such as a name, is not caught.",
+            "The in-code check is measured on the local model; the cloud re-run is still to do.",
+            "Speech recognition is tested on synthesised speech only, and not yet in Arabic. Real transactions on government sites have not been submitted; those trials are read-only by design.",
         ], limits=True)),
     ],
 ))
@@ -973,7 +1123,8 @@ CASES.append(dict(
 
 # Page order (also the pager order).
 ORDER = ["aravex", "agentshield", "ai-security-gateway", "boundary-discovery", "ai-grc-toolkit",
-         "banking-agent", "rampart", "fullstack-crm", "llmops", "enterprise-rag", "dungeon-rl"]
+         "banking-agent", "fairclaim", "independenceos", "rampart", "fullstack-crm", "llmops", "enterprise-rag",
+         "dungeon-rl"]
 CASES.sort(key=lambda c: ORDER.index(c["slug"]))
 assert [c["slug"] for c in CASES] == ORDER
 
