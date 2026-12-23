@@ -985,9 +985,9 @@
       </div>
       <div class="meta-card">
         <div class="meta-card-label">Reinforcement Learning</div>
-        <div class="meta-card-title">PPO · Q-Learning · DDA</div>
-        <div class="meta-card-sub">Shipped RL agents in real game projects</div>
-        <div class="meta-card-badge">Gymnasium · Stable Baselines3 · Godot</div>
+        <div class="meta-card-title">PPO · Q-Learning · Bandits</div>
+        <div class="meta-card-sub">Multi-agent RL research and two adaptive games</div>
+        <div class="meta-card-badge">PettingZoo · Stable Baselines3 · Godot</div>
       </div>
     </div>
   </div>
@@ -1161,7 +1161,7 @@
     <div class="skill-category">
       <div class="skill-cat-name">Reinforcement Learning</div>
       <div class="skill-pills">
-        <span class="pill">PPO</span><span class="pill">Q-Learning</span>
+        <span class="pill">PPO</span><span class="pill">Q-Learning</span><span class="pill">Contextual Bandits</span>
         <span class="pill">Stable Baselines3</span><span class="pill">Gymnasium</span>
         <span class="pill">Dynamic Difficulty Adjustment</span>
       </div>
@@ -1767,6 +1767,7 @@
     </article>
 
     <article class="project-card hidden" data-tags="rl">
+      <img class="project-thumb" src="images/projects/dungeon-rl.webp" alt="DungeonRL in play: a warrior in a lit dungeon room, with the Architect's threat meter at x1.20 and a minimap in the corner" width="800" height="500" loading="lazy" decoding="async">
       <div class="project-header">
         <div class="project-tags"><span class="project-tag tag-rl">Reinforcement Learning</span></div>
         <div class="project-links">
@@ -1775,15 +1776,16 @@
       </div>
       <div class="project-body">
         <h3 class="project-title">DungeonRL — Adaptive AI Dungeon Crawler</h3>
-        <div class="project-desc">Procedurally generated dungeon crawler with a PPO RL agent performing Dynamic Difficulty Adjustment in real time. Agent reads live telemetry every 10s and adjusts enemy stats. Same DDA concept as Resident Evil 4 and Left 4 Dead.</div>
+        <div class="project-desc">A roguelike whose dungeon learns how you fight. Before each floor, a contextual bandit (LinUCB) reads how the last floor went and your fighting style, then picks the next enemy mix and intensity. It is pretrained on bot players and keeps learning from yours. In 120 held-out bot runs it beat fixed rules on flow reward (0.382 vs 0.338 for always pushing harder, 0.135 for no change). The floor-10 guardian replays a recording of your own habits.</div>
         <div class="project-tech">
-          <span class="tech-tag">PPO</span><span class="tech-tag">Gymnasium</span>
-          <span class="tech-tag">Stable Baselines3</span><span class="tech-tag">Pygame</span>
+          <span class="tech-tag">Contextual Bandit</span><span class="tech-tag">LinUCB</span>
+          <span class="tech-tag">Python</span><span class="tech-tag">pygame-ce</span><span class="tech-tag">NumPy</span>
         </div>
       </div>
     </article>
 
     <article class="project-card hidden" data-tags="rl genai">
+      <img class="project-thumb" src="images/projects/lifeforge.webp" alt="Three LifeForge phone screens: a character's life stats, the People list with relationship levels, and a drawn family tree" width="800" height="500" loading="lazy" decoding="async">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-rl">Reinforcement Learning</span>
@@ -1795,10 +1797,10 @@
       </div>
       <div class="project-body">
         <h3 class="project-title">LifeForge — AI Life Simulation Game</h3>
-        <div class="project-desc">Text-based life simulator in Godot 4.3 with Q-Learning NPCs, Gemini Pro LLM narrative generation, dynamic economy via Ornstein-Uhlenbeck processes and Markov chains, Firebase cloud saves, and AdMob monetisation.</div>
+        <div class="project-desc">Text-based life simulator in Godot 4.3. NPCs have Q-learning brains that adapt to how you treat them, and difficulty adapts to how you play. A simulated economy runs on Ornstein-Uhlenbeck sector health and Markov inflation chains. Lives carry on through branching family trees and dynasties. Optional Gemini narration uses the player's own API key. Headless smoke tests play whole lives to catch errors.</div>
         <div class="project-tech">
           <span class="tech-tag">Q-Learning</span><span class="tech-tag">Godot 4.3</span>
-          <span class="tech-tag">Gemini Pro</span><span class="tech-tag">Firebase</span>
+          <span class="tech-tag">GDScript</span><span class="tech-tag">Gemini API</span>
         </div>
       </div>
     </article>
