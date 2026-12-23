@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Production LLMOps Platform: observability, evals and regression gates · Athira Anil Kumar</title>
+<meta name="description" content="Case study: self-hosted tracing, cost and latency accounting, LLM-as-judge evaluation and a CI regression gate for Claude-powered applications.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="Production LLMOps Platform: observability, evals and regression gates">
+<meta property="og:description" content="Case study: self-hosted tracing, cost and latency accounting, LLM-as-judge evaluation and a CI regression gate for Claude-powered applications.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/llmops.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/images/cases/llmops.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Production LLMOps Platform: observability, evals and regression gates">
+<meta name="twitter:description" content="Case study: self-hosted tracing, cost and latency accounting, LLM-as-judge evaluation and a CI regression gate for Claude-powered applications.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/llmops.webp">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/llmops.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>06</b> / 06</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · LLMOps & evaluation</p>
+      <h1>Treat prompt changes <span class="accent">like code changes</span></h1>
+      <p class="lede">A self-hosted observability, evaluation and regression-testing platform for Claude-powered applications: full request tracing, cost and latency accounting, LLM-as-judge quality scores, retrieval metrics, and a gate that fails the build when quality drops.</p>
+      <div class="meta">
+        <div class="actions"><a class="btn primary" href="https://github.com/ara-5/Production-LLMOps-Platform" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>View on GitHub</a></div>
+        <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>React · TypeScript</span><span>Claude API</span><span>OpenTelemetry GenAI</span><span>Docker Compose</span></div>
+      </div>
+    </section>
+
+    <figure class="reveal">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Overview · last 14 days</span></div>
+        <img src="../images/cases/llmops.webp" alt="LLMOps overview with request, latency, cost and token metrics for a Claude-powered assistant" width="1400" height="875" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="shot-cap">The overview dashboard. Like every screenshot of this project, it shows the real running app seeded with synthetic traffic.</figcaption>
+    </figure>
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b>7</b><p>quality scores per request: hallucination, faithfulness, relevance, precision@k, recall@k, MRR and NDCG</p><small>LLM judges + deterministic metrics</small></div><div class="num reveal"><b>exit 1</b><p>what the regression runner returns when quality or latency regresses past its baseline, so it can gate CI</p><small>scripts/run_regression.py</small></div><div class="num reveal"><b>$0.00</b><p>recorded cost of a live request that Claude failed and a local Ollama model recovered, in the same trace</p><small>verified live</small></div>
+    </section>
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">An LLM feature in production fails quietly.</span></p>
+<p>A prompt tweak lowers answer quality. A model swap doubles the cost. The provider has a bad hour. Retrieval starts returning the wrong documents. Without traces and a baseline to compare against, none of that shows until a user complains.</p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p class="flow-cap">Every call, one path</p>
+<div class="flow reveal">
+<div class="step"><em>demo app</em><strong>RAG assistant</strong></div>
+<div class="step gate"><em>SDK</em><strong>TraceClient: stream, time, price</strong></div>
+<div class="step"><em>provider</em><strong>Claude, or Ollama fallback</strong></div>
+<div class="step"><em>ingest</em><strong>Postgres traces and spans</strong></div>
+<div class="step good"><em>UI</em><strong>Dashboard</strong></div>
+</div>
+<p class="flow-cap">Quality as a gate</p>
+<div class="flow reveal">
+<div class="step"><em>versioned</em><strong>Golden dataset</strong></div>
+<div class="step"><em>run</em><strong>Prompt × model version</strong></div>
+<div class="step gate"><em>score</em><strong>LLM judges + retrieval metrics</strong></div>
+<div class="step"><em>compare</em><strong>Per-metric baseline thresholds</strong></div>
+<div class="step good"><em>CI</em><strong>exit 0 or exit 1</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-good">verified outcome</span></div>
+<h3>Parts</h3>
+<ul class="points"><li><strong>Instrumentation SDK.</strong> Wraps the Anthropic streaming API to capture latency, time to first token, tokens per second, token usage including cache reads and writes, and cost from a per-model pricing table.</li><li><strong>Backend.</strong> FastAPI and Postgres with a schema modelled on OpenTelemetry's GenAI conventions, and first-class status, error type and retry count on every trace.</li><li><strong>Eval engine.</strong> Structured-output LLM judges for hallucination, faithfulness and relevance, plus deterministic precision@k, recall@k, MRR and NDCG.</li><li><strong>Registries.</strong> Append-only prompt versions with diffing and rollback, and versioned golden Q&amp;A datasets with expected answers and expected retrieval document IDs.</li><li><strong>Demo RAG app.</strong> TF-IDF retrieval over a fixed 32-document knowledge base, so retrieval metrics have real ground truth to score against.</li></ul>
+</div></section><section class="chapter" id="design-decisions" aria-labelledby="h-design-decisions"><div class="chapter-label"><span class="idx">03</span><h2 id="h-design-decisions">Design decisions</h2></div><div class="chapter-body reveal">
+<div class="table-wrap reveal"><table><thead><tr><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Follow OpenTelemetry's GenAI conventions</td><td>The data would plug into a real OTel collector with minimal translation; extension attributes cover cost, TTFT and retrieval doc IDs.</td></tr><tr><td>Append-only registries</td><td>Rollback creates a new version pointing at old content, so a trace's prompt version always resolves to the exact template that produced it.</td></tr><tr><td>Judge calls are traced too</td><td>“How much do evals cost?” is answered from the same data as “how much does the product cost?”.</td></tr><tr><td>A CLI with a real exit code</td><td>A regression check you have to remember to open is a check nobody runs. An exit code drops straight into CI.</td></tr><tr><td>Fallback inside the same trace</td><td>The failed span and the recovering span sit in one waterfall, and the fallback rate becomes a reliability signal for the provider.</td></tr></tbody></table></div>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<p><strong>Verified live:</strong> with the API key unset and the fallback on, the demo endpoint retried on <code>ollama:llama3.2:3b</code> and returned a grounded answer at a cost of $0.00, with the trace recording <code>status: ok</code>, the fallback model and the fallback tags.</p>
+<p>35 tests cover cost calculation against the pricing table (including cache rates and the free local tier), retrieval metrics against hand-computed fixtures, the regression threshold logic, the SDK's capture against mocked Anthropic and Ollama streams, and the ingest and query API end to end against a real Postgres instance.</p>
+<div class="caveat reveal"><b>About the screenshots</b>The dashboards are the real running app, seeded with 14 days of synthetic traffic (about 1,500 traces) plus one genuine live trace against the local Ollama fallback. The traffic numbers in them are illustrative, not production data.</div>
+</div></section><section class="chapter" id="limits" aria-labelledby="h-limits"><div class="chapter-label"><span class="idx">05</span><h2 id="h-limits">Limits</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>No message queue: eval and regression jobs run as FastAPI background tasks, which is enough at demo dataset sizes, not at production volume.</li><li>The fallback covers answer generation only. Judges and regression runs need a frontier model to grade reliably.</li><li>CI is set to run on demand rather than on every push.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="fullstack-crm.html"><small>← Previous</small><strong>Full-Stack CRM</strong></a>
+      <a class="next" href="aravex.html"><small>Next →</small><strong>Aravex: attack, defend, verify</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures on this page come from the project's own README and docs.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Pre-Screening Agent: an agent that knows when to stop · Athira Anil Kumar</title>
+<meta name="description" content="Case study: a LangGraph agent that pre-screens UAE personal-loan applications, catches a tampered bank statement and always leaves the decision to a person.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="Loan Pre-Screening Agent: an agent that knows when to stop">
+<meta property="og:description" content="Case study: a LangGraph agent that pre-screens UAE personal-loan applications, catches a tampered bank statement and always leaves the decision to a person.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/banking-agent.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/images/cases/banking-agent.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loan Pre-Screening Agent: an agent that knows when to stop">
+<meta name="twitter:description" content="Case study: a LangGraph agent that pre-screens UAE personal-loan applications, catches a tampered bank statement and always leaves the decision to a person.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/banking-agent.webp">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/banking-agent.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>03</b> / 06</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · Agentic AI in banking</p>
+      <h1>A loan agent that <span class="accent">knows when to stop</span></h1>
+      <p class="lede">A LangGraph agent that pre-screens UAE personal-loan applications. It reads a payslip and a bank statement, checks them against each other, works out whether the loan is affordable, and then stops. A person always makes the decision.</p>
+      <div class="meta">
+        <div class="actions"><a class="btn primary" href="https://github.com/ara-5/banking-agent" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>View on GitHub</a></div>
+        <div class="stack" aria-label="Built with"><span>LangGraph</span><span>FastAPI</span><span>Pydantic</span><span>Ollama · llama3.2:3b</span><span>SQLite</span><span>pytest</span></div>
+      </div>
+    </section>
+
+    <figure class="reveal">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Try a tampered bank statement</span></div>
+        <img src="../images/cases/banking-agent.webp" alt="The agent stops for a person: the bank statement's last balance is 86967.60, but its closing balance says 96967.60" width="1280" height="740" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="shot-cap">The tampered-statement demo. The transactions do not lead to the closing balance, so the agent will not decide by itself and hands over to a reviewer.</figcaption>
+    </figure>
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b>1</b><p>job for the language model: reading documents. Every check, every calculation and the summary are plain code.</p><small>design choice</small></div><div class="num reveal"><b>2</b><p>points where a person decides: a document reviewer when something looks wrong, and the loan officer at the end</p><small>the agent never approves or declines</small></div><div class="num reveal"><b class="sm">50% · 20× · 48</b><p>UAE Central Bank personal-loan limits it checks: debt share of salary, multiple of salary, months</p><small>taken from public summaries</small></div>
+    </section>
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">A language model is good at reading a messy payslip. It is not reliable at arithmetic it must get right every time.</span></p>
+<p>Loan pre-screening needs both. The documents can be misread or tampered with, and the affordability maths must be exact. An earlier version of this agent let the model write the officer's summary, and it described a loan that was within policy as over the limit.</p>
+<p>So the design question became: <strong>which parts should an AI do at all, and where must it stop and hand over?</strong></p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p class="flow-cap">The graph</p>
+<div class="flow reveal">
+<div class="step"><em>in parallel</em><strong>Read each document</strong></div>
+<div class="step gate"><em>plain code</em><strong>Check them against each other</strong></div>
+<div class="step person"><em>if problems</em><strong>Reviewer: correct, accept or decline</strong></div>
+<div class="step gate"><em>plain code</em><strong>Assess against UAE limits</strong></div>
+<div class="step"><em>plain code</em><strong>Summarise</strong></div>
+<div class="step person"><em>always</em><strong>Loan officer decides</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-person">a person decides</span></div>
+<h3>Parts</h3>
+<ul class="points"><li><strong>Document reading</strong> goes through my BankDoc AI service, which runs a local model through Ollama. That is the only place a language model is used.</li><li><strong>Rules in plain code.</strong> Every check and calculation lives in one file (<code>rules.py</code>), so it can be read, tested and audited like any other code.</li><li><strong>Durable state.</strong> Every step is saved to SQLite, so an application can wait days for a person, survive a restart, and retry from the step that failed.</li><li><strong>An API and a screen.</strong> The HTTP API reports <code>processing</code>, <code>waiting</code>, <code>failed</code> or <code>done</code>; the screen shows each step, stops for the reviewer or the officer, and keeps an audit trail.</li></ul>
+</div></section><section class="chapter" id="safety-design" aria-labelledby="h-safety-design"><div class="chapter-label"><span class="idx">03</span><h2 id="h-safety-design">Safety design</h2></div><div class="chapter-body reveal">
+<div class="table-wrap reveal"><table><thead><tr><th>Risk</th><th>Control</th></tr></thead><tbody><tr><td>The model gets the maths wrong</td><td>It never does the maths. Checks, calculations and the summary are plain code; the model only reads documents.</td></tr><tr><td>A tampered bank statement</td><td>Documents are checked against each other and the transactions must add up. In the demo, a statement whose last balance is 86967.60 but whose closing balance says 96967.60 is stopped for a person.</td></tr><tr><td>A misread digit</td><td>The reviewer corrects just that field; the documents are then checked again.</td></tr><tr><td>A problem waved through</td><td>Accepted problems stay visible to the loan officer, with the name of whoever accepted them.</td></tr><tr><td>The agent overreaches</td><td>Two human pauses, and no route through the graph where the agent approves or declines.</td></tr><tr><td>A crash mid-application</td><td>Every step is persisted; the application retries from the step that failed.</td></tr></tbody></table></div>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<p>Entered in the <strong>Dubai AI Agents Championship</strong> for Best Business AI Agent, with a summary report, a pitch deck and a demo video.</p>
+<p>The test suite runs against fake services by default, and a separate set of live tests runs against Ollama and BankDoc AI. The demo has two paths: a clean sample application that reaches the loan officer, and the tampered statement above, which stops at the reviewer.</p>
+<div class="caveat reveal"><b>What is not claimed</b>There are no published accuracy figures for document reading or pre-screening. The project's evidence is its design and its demo, not a benchmark.</div>
+</div></section><section class="chapter" id="before-real-use" aria-labelledby="h-before-real-use"><div class="chapter-label"><span class="idx">05</span><h2 id="h-before-real-use">Before real use</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>The UAE Central Bank limits come from public summaries, not the rulebook, and need confirming by a compliance team. The 12% interest rate is an example.</li><li>There is no login: reviewer and officer names are whatever the caller types. It should stay on one machine until one is added.</li><li>Uploads and saved applications are stored unencrypted and are never deleted automatically.</li><li>Income is confirmed by one payslip and one matching deposit. Existing debts are whatever the applicant declares.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="ai-grc-toolkit.html"><small>← Previous</small><strong>AI GRC Toolkit</strong></a>
+      <a class="next" href="rampart.html"><small>Next →</small><strong>Rampart</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures on this page come from the project's own README and docs.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>

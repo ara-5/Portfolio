@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rampart: vulnerability and compliance management · Athira Anil Kumar</title>
+<meta name="description" content="Case study: a web app for system security engineers with CISA BOD 26-04 deadlines, NIST SP 800-53 gap analysis, helpdesk security approvals and RMF documents that know when they are out of date.">
+<meta name="author" content="Athira Anil Kumar">
+<meta property="og:title" content="Rampart: vulnerability and compliance management">
+<meta property="og:description" content="Case study: a web app for system security engineers with CISA BOD 26-04 deadlines, NIST SP 800-53 gap analysis, helpdesk security approvals and RMF documents that know when they are out of date.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ara-5.github.io/Portfolio/case-studies/rampart.html">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/images/cases/rampart.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rampart: vulnerability and compliance management">
+<meta name="twitter:description" content="Case study: a web app for system security engineers with CISA BOD 26-04 deadlines, NIST SP 800-53 gap analysis, helpdesk security approvals and RMF documents that know when they are out of date.">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/images/cases/rampart.webp">
+<link rel="canonical" href="https://ara-5.github.io/Portfolio/case-studies/rampart.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050E1F'/%3E%3Cline x1='16' y1='9' x2='8' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='16' y1='9' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%2300D4FF' stroke-width='1.5' stroke-opacity='.5'/%3E%3Ccircle cx='16' cy='9' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%2300D4FF'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%2300D4FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Athira Anil Kumar</a>
+    <span class="crumb">Case study <b>04</b> / 06</span>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Case study · Vulnerability & compliance management</p>
+      <h1>Rampart: every deadline <span class="accent">explains itself</span></h1>
+      <p class="lede">A web app for system security engineers. It ties vulnerability management, NIST SP 800-53 gap analysis, helpdesk security approvals, a security-tools inventory and assessment documents together, so a fact in one place changes the answer everywhere else.</p>
+      <div class="meta">
+        <div class="actions"><a class="btn primary" href="https://github.com/ara-5/Vulnerability-Management" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>View on GitHub</a></div>
+        <div class="stack" aria-label="Built with"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Jinja2</span><span>python-docx</span><span>Docker</span><span>CodeQL · Bandit</span></div>
+      </div>
+    </section>
+
+    <figure class="reveal">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Overview</span></div>
+        <img src="../images/cases/rampart.webp" alt="Rampart overview with overdue findings, deadlines and a 12-week trend of active findings" width="1400" height="941" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="shot-cap">The overview for a made-up logistics company with 12 weeks of scan history. The CVE facts in it are real.</figcaption>
+    </figure>
+
+    <section class="numbers" aria-label="Key numbers">
+      <div class="num reveal"><b>16</b><p>rows of CISA BOD 26-04 behind every deadline: 3 days, 14 days, 60 days or the next upgrade</p><small>four facts pick the row</small></div><div class="num reveal"><b>370</b><p>NIST SP 800-53 controls in the High baseline (149 Low, 287 Moderate), from NIST's own release 5.2.0</p><small>chosen from C-I-A ratings</small></div><div class="num reveal"><b>4</b><p>RMF documents written from its own records, which list what has changed since they were approved</p><small>SSP · SAR · POA&amp;M · monthly</small></div>
+    </section>
+
+    <section class="chapter" id="the-problem" aria-labelledby="h-the-problem"><div class="chapter-label"><span class="idx">01</span><h2 id="h-the-problem">The problem</h2></div><div class="chapter-body reveal">
+<p><span class="big-quote">Security facts live in separate places, so they contradict each other without anyone noticing.</span></p>
+<p>Scanner output, a spreadsheet of controls, helpdesk tickets and each tool's own server list rarely meet. A control marked “met” can be contradicted by an overdue finding. An approved firewall change can quietly put a server on the internet. An approved security plan can go stale the week after it is signed.</p>
+<p>Rampart makes those facts share one model, and makes every decision show its reasons.</p>
+</div></section><section class="chapter" id="what-i-built" aria-labelledby="h-what-i-built"><div class="chapter-label"><span class="idx">02</span><h2 id="h-what-i-built">What I built</h2></div><div class="chapter-body reveal">
+<p class="flow-cap">A finding, from scan to closed</p>
+<div class="flow reveal">
+<div class="step"><em>import</em><strong>Scan file</strong></div>
+<div class="step gate"><em>BOD 26-04</em><strong>Deadline from 4 facts</strong></div>
+<div class="step"><em>work</em><strong>Fix</strong></div>
+<div class="step person"><em>someone else</em><strong>Confirms the fix</strong></div>
+<div class="step good"><em>only a full scan</em><strong>Closed</strong></div>
+</div>
+<p class="flow-cap">A control, from requirement to met</p>
+<div class="flow reveal">
+<div class="step"><em>trace</em><strong>Requirement</strong></div>
+<div class="step"><em>trace</em><strong>Design part</strong></div>
+<div class="step"><em>build</em><strong>Built</strong></div>
+<div class="step person"><em>not the builder</em><strong>Tested</strong></div>
+<div class="step good"><em>unless scans or tools disagree</em><strong>Met</strong></div>
+</div>
+<div class="legend"><span class="l-gate">control point</span><span class="l-person">a person decides</span><span class="l-good">verified outcome</span></div>
+<h3>Five jobs that feed each other</h3>
+<ul class="points"><li><strong>Vulnerability management.</strong> Imports scanner results, sets a deadline from the directive, sorts within it by asset importance, EPSS and CVSS, and tracks each finding until the fix is proven or a risk owner accepts the risk.</li><li><strong>Requirements and gap analysis.</strong> Picks the NIST baseline per system and traces every control to a requirement, a design part and a test. The weakest link decides.</li><li><strong>Service requests.</strong> Checks firewall, access and software tickets against what it knows about the server, and the strictest result picks who must approve.</li><li><strong>Security tools inventory.</strong> Compares each tool's server list with the asset inventory and shows the servers each tool misses.</li><li><strong>Documents.</strong> Writes the security plan, assessment report, plan of action and monthly operations report as Word files, and says when an approved one no longer matches reality.</li></ul>
+</div></section><section class="chapter" id="threat-model" aria-labelledby="h-threat-model"><div class="chapter-label"><span class="idx">03</span><h2 id="h-threat-model">Threat model</h2></div><div class="chapter-body reveal">
+<p>A tool that holds an organisation's weaknesses is itself a target. In short, from the project's threat model:</p>
+<div class="table-wrap reveal"><table><thead><tr><th>Threat</th><th>Control</th></tr></thead><tbody><tr><td>A hostile scan file</td><td>XML entities refused; uploads capped at 25 MB and 50,000 findings; exports neutralise spreadsheet formulas.</td></tr><tr><td>Password guessing</td><td>Passwords hashed with scrypt. Five failed sign-ins lock that username and address for 15 minutes; fifty lock the address.</td></tr><tr><td>A stolen database</td><td>Only a hash of each session token is stored.</td></tr><tr><td>Forged requests or injected script</td><td>Roles checked on the server for every change, a CSRF token on every form, and a content security policy that blocks inline scripts.</td></tr><tr><td>Quietly rewriting history</td><td>The audit log rejects edits and deletions, and each entry's hash covers the one before it.</td></tr><tr><td>Marking your own homework</td><td>The person who fixed something cannot confirm the fix; the builder cannot test; nobody decides their own request; every exception and approval has an end date.</td></tr><tr><td>Leaking data to threat feeds</td><td>Only CVE IDs are sent out when refreshing KEV, EPSS and NVD data.</td></tr></tbody></table></div>
+</div></section><section class="chapter" id="results" aria-labelledby="h-results"><div class="chapter-label"><span class="idx">04</span><h2 id="h-results">Results</h2></div><div class="chapter-body reveal">
+<p>Every push runs the tests on Linux and Windows, two code scans (CodeQL and Bandit), a check for known flaws in dependencies, and a start of the Docker image with a read-only disk and no special rights.</p>
+<p>The demo ships four sample documents as PDFs: a 17-page approved security plan, a 6-page assessment report, a 5-page plan of action and a 4-page monthly operations report, all generated from the app's own records.</p>
+<h3>Where it differs from the directive, on purpose</h3>
+<ul class="points"><li>BOD 26-04 binds US federal civilian agencies; Rampart uses it as a benchmark.</li><li>The clock starts at detection, not at the KEV listing date, or every older flaw on a new server would be overdue on arrival.</li><li>Rampart cannot tell whether a partner is trusted, so a firewall rule for even one public address marks a server as internet-facing.</li></ul>
+<div class="caveat reveal"><b>A limit stated in the threat model</b>Someone who controls the database file could rebuild the whole audit chain. A real deployment should also copy entries to a separate system such as a SIEM.</div>
+</div></section><section class="chapter" id="not-done-yet" aria-labelledby="h-not-done-yet"><div class="chapter-label"><span class="idx">05</span><h2 id="h-not-done-yet">Not done yet</h2></div><div class="chapter-body reveal">
+<ul class="points limits"><li>No single sign-on or multi-factor authentication. It belongs behind HTTPS with secure cookies before use beyond one machine.</li><li>The DESC ISR mapping column is blank until someone with the regulation fills it in.</li><li>Controls are tracked as a whole, not as the smaller NIST SP 800-53A assessment objectives.</li><li>Tool and helpdesk connections are CSV exports and typed-in tickets; Rampart does not change firewalls or accounts.</li><li>Not accredited for classified data.</li></ul>
+</div></section>
+
+    <nav class="pager" aria-label="More case studies">
+      <a href="banking-agent.html"><small>← Previous</small><strong>Loan Pre-Screening Agent</strong></a>
+      <a class="next" href="fullstack-crm.html"><small>Next →</small><strong>Full-Stack CRM</strong></a>
+    </nav>
+
+    <section class="cta reveal">
+      <h2>Building something like this?</h2>
+      <p>I work on agentic AI, LLM security and AI governance. Happy to talk through the design.</p>
+      <div class="actions">
+        <a class="btn primary" href="../index.html#contact">Get in touch</a>
+        <a class="btn" href="../index.html#projects">All projects</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Athira Anil Kumar</span>
+    <span>Figures on this page come from the project's own README and docs.</span>
+  </div>
+</footer>
+<script src="case.js" defer></script>
+</body>
+</html>
