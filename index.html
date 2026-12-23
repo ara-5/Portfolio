@@ -276,6 +276,17 @@
 
   /* ── ABOUT ── */
   #about { background: var(--bg2); }
+  .about-lead {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(24px, 3.2vw, 42px); font-weight: 500;
+    line-height: 1.32; letter-spacing: -0.5px;
+    color: var(--text); max-width: 1100px;
+    margin: 40px 0 72px;
+  }
+  .about-lead em { font-style: normal; color: var(--cyan); }
+  .about-lead.reveal .w { color: rgba(240,244,255,0.16); transition: color 0.35s ease; }
+  .about-lead.reveal .w.lit { color: var(--text); }
+  .about-lead.reveal em .w.lit { color: var(--cyan); }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
   .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
   .about-text p strong { color: var(--text); }
@@ -706,12 +717,11 @@
 <!-- ABOUT -->
 <section id="about" aria-label="About">
   <div class="section-label">About</div>
+  <h2 class="section-title fade-up">Building AI that<br><em>actually works</em></h2>
+  <p class="about-lead" id="about-lead">I'm an <em>AI Engineer</em> based in Sharjah, UAE, specialising in <em>Generative AI</em>, <em>Agentic AI systems</em> and <em>LLM Security</em>. I build things end-to-end, from architecture to deployment. What drives me is the intersection of capable AI and secure AI: systems that are intelligent <em>and</em> robust.</p>
   <div class="about-grid">
     <div class="about-text fade-up">
-      <h2 class="section-title">Building AI that<br><em>actually works</em></h2>
-      <p>I'm an AI Engineer based in Sharjah, UAE, specialising in Generative AI, Agentic AI systems, and LLM Security. I build things end-to-end — from architecture to deployment.</p>
       <p>My background spans <strong>transformer-based NLP</strong>, <strong>multi-agent orchestration with LangGraph</strong>, <strong>RAG pipelines with hybrid retrieval</strong>, <strong>AI red teaming</strong>, and <strong>AI governance tooling</strong> mapped to the EU AI Act, NIST AI RMF and ISO 42001. I've published research at IEEE on AI-generated phishing detection and hold an MSc in Cyber Security with Distinction.</p>
-      <p>What drives me is the intersection of capable AI and secure AI — systems that are intelligent <em>and</em> robust.</p>
       <div class="about-highlights">
         <div class="highlight-item">
           <div class="highlight-icon">
@@ -1794,6 +1804,46 @@ function handleScroll() {
   updateActiveNav();
 }
 window.addEventListener('scroll', handleScroll, { passive: true });
+
+// ── ABOUT INTRO: WORDS LIGHT UP AS YOU SCROLL ────────────────────────────────
+if (!prefersReducedMotion) {
+  const aboutLead = document.getElementById('about-lead');
+  const walker = document.createTreeWalker(aboutLead, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach(node => {
+    const frag = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+      const span = document.createElement('span');
+      span.className = 'w';
+      span.textContent = part;
+      frag.appendChild(span);
+    });
+    node.replaceWith(frag);
+  });
+  const leadWords = [...aboutLead.querySelectorAll('.w')];
+  aboutLead.classList.add('reveal');
+  let leadLit = -1, leadTicking = false;
+  function updateLead() {
+    leadTicking = false;
+    const r = aboutLead.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // 0 when the lead's top reaches 85% of the viewport, 1 when its bottom reaches 55%.
+    const start = vh * 0.85, end = vh * 0.55;
+    const progress = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
+    const lit = Math.round(progress * leadWords.length);
+    if (lit === leadLit) return;
+    leadLit = lit;
+    leadWords.forEach((w, i) => w.classList.toggle('lit', i < lit));
+  }
+  window.addEventListener('scroll', () => {
+    if (!leadTicking) { leadTicking = true; requestAnimationFrame(updateLead); }
+  }, { passive: true });
+  window.addEventListener('resize', updateLead);
+  updateLead();
+}
 
 // ── SCROLL SPY ───────────────────────────────────────────────────────────────
 const navSections = ['about','skills','projects','research','experience','education','contact'];
