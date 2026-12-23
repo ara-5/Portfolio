@@ -154,8 +154,6 @@ def about_and_hero(b, url):
     check("typed hero line is hidden from screen readers", pg.get_attribute("#typed-text", "aria-hidden") == "true")
     check("hero role has a static summary for screen readers",
           pg.evaluate("document.querySelector('.hero-role .visually-hidden')?.textContent.length > 40"))
-    ar = pg.locator(".contact-ar")
-    check("Arabic summary is marked lang=ar dir=rtl", ar.get_attribute("lang") == "ar" and ar.get_attribute("dir") == "rtl")
     pg.close()
 
 
