@@ -396,18 +396,18 @@ CASES.append(dict(
 # 3 ── Loan pre-screening agent ───────────────────────────────────────────
 CASES.append(dict(
     slug="banking-agent",
-    short="Loan Pre-Screening Agent",
-    title="Loan Pre-Screening Agent: an agent that knows when to stop",
+    short="AraSure: Loan Pre-Screening Agent",
+    title="AraSure: a loan agent that knows when to stop",
     desc="Case study: a LangGraph agent that pre-screens UAE personal-loan applications, catches a tampered bank statement and always leaves the decision to a person.",
-    eyebrow="Case study · Agentic AI in banking",
+    eyebrow="Case study · AraSure · Agentic AI in banking",
     h1='A loan agent that <span class="accent">knows when to stop</span>',
-    lede="A LangGraph agent that pre-screens UAE personal-loan applications. It reads a payslip and a bank statement, checks them against each other, works out whether the loan is affordable, and then stops. A person always makes the decision.",
+    lede="AraSure is a LangGraph agent that pre-screens UAE personal-loan applications. It reads a payslip and a bank statement, checks them against each other, works out whether the loan is affordable, and then stops. A person always makes the decision.",
     stack=["LangGraph", "FastAPI", "Pydantic", "Ollama · llama3.2:3b", "SQLite", "pytest"],
     links=[("View on GitHub", "https://github.com/ara-5/banking-agent", True, "gh")],
     shot=("banking-agent.webp", 1280, 740, "The agent stops for a person: the bank statement's last balance is 86967.60, but its closing balance says 96967.60", "Try a tampered bank statement",
           "The tampered-statement demo. The transactions do not lead to the closing balance, so the agent will not decide by itself and hands over to a reviewer."),
     video=("../media/loan-agent-demo.mp4", "../media/loan-agent-demo.webp",
-           "Watch the two-minute demo", "Tadqeeq, the agent's demo name, runs a clean application to the loan officer, then catches a bank statement whose closing balance was raised by AED 10,000. Captions are in the video.", None, False),
+           "Watch the two-minute demo", "AraSure runs a clean application to the loan officer, then catches a bank statement whose closing balance was raised by AED 10,000. Captions are in the video.", None, False),
     numbers=[
         ("1", "job for the language model: reading documents. Every check, every calculation and the summary are plain code.", "design choice"),
         ("2", "points where a person decides: a document reviewer when something looks wrong, and the loan officer at the end", "the agent never approves or declines"),
