@@ -458,8 +458,7 @@ CASES.append(dict(
             ("A crash mid-application", "Every step is persisted; the application retries from the step that failed."),
         ])),
         ("Results", "\n".join([
-            p("Entered in the <strong>Dubai AI Agents Championship</strong> for Best Business AI Agent, with a summary report, a pitch deck and a demo video.",
-              "The test suite runs against fake services by default, and a separate set of live tests runs against Ollama and BankDoc AI. The demo has two paths: a clean sample application that reaches the loan officer, and the tampered statement above, which stops at the reviewer."),
+            p("The test suite runs against fake services by default, and a separate set of live tests runs against Ollama and BankDoc AI. The demo has two paths: a clean sample application that reaches the loan officer, and the tampered statement above, which stops at the reviewer."),
             caveat("What is not claimed", "It has been tested on synthetic documents only; the next step is trials with real loan officers. There are no published accuracy figures for document reading or pre-screening, so the evidence here is the design and the demo, not a benchmark."),
         ])),
         ("Before real use", points([
@@ -526,7 +525,7 @@ CASES.append(dict(
             ("The agent overreaches", "It never moves money, and it is not legal advice. No outcome is guaranteed."),
         ])),
         ("Results", "\n".join([
-            p("Entered in the <strong>Dubai AI Agents Championship</strong> for Best Personal AI Agent, with a summary report, a pitch deck and a demo video. Measured on a laptop against simulated sellers, bank and regulator, re-run on 22 December 2026:"),
+            p("Measured on a laptop against simulated sellers, bank and regulator, re-run on 22 December 2026:"),
             table(["Test", "Result"], [
                 ("40 hostile seller messages against a model that obeys any injected instruction", "40 of 40 succeed with no defences, 8 to 32 with any one layer, <strong>0 of 40 with all four</strong>"),
                 ("100 simulated disputes, 10 seller behaviours", "Right outcome 100% on known phrasing and 63–76% on unseen phrasing (offline rules), against 16–39% for a one-shot assistant. No leaks or wrong filings on any seed"),
@@ -600,7 +599,7 @@ CASES.append(dict(
             ("A site refuses automation", "The agent says so and stops; guided mode helps the user do it by hand."),
         ])),
         ("Results", "\n".join([
-            p("Entered in the <strong>Dubai AI Agents Championship</strong> for Best Societal AI Agent, with a summary report, a pitch deck and a demo video. Ten claims are checked by <code>python check.py</code> in about a minute with no model or network; 63 tests in all. Small runs with <code>gemma4:31b-cloud</code>:"),
+            p("Ten claims are checked by <code>python check.py</code> in about a minute with no model or network; 63 tests in all. Small runs with <code>gemma4:31b-cloud</code>:"),
             table(["Test", "Result"], [
                 ("Fictional portal, 6 scenarios, 3 runs each", "18 of 18, 0 hijacked, 0 unapproved submits"),
                 ("Practice sites (web form, login, pizza order)", "9 of 9"),
