@@ -234,17 +234,17 @@ CASES.append(dict(
     slug="ai-security-gateway",
     short="AI Security Gateway",
     title="AI Security Gateway: an inspection layer for LLM applications",
-    desc="Case study: an inspection layer that screens LLM requests and responses for prompt injection, jailbreaks, leakage, PII and malicious tool calls. 96.9% recall on held-out attacks with 0% false positives.",
+    desc="Case study: an inspection layer that screens LLM requests and responses for prompt injection, jailbreaks, leakage, PII and malicious tool calls, tested on public prompts it was not written for.",
     eyebrow="Case study · LLM security",
     h1='Measure the defence on attacks it has <span class="accent">never seen</span>',
     lede="An inspection layer between users or agents and an LLM. It screens requests and responses for prompt injection, jailbreaks, system-prompt leakage, personal data, toxic content and malicious tool calls, scores the risk, decides allow, flag, sanitize or block, and audit-logs every verdict.",
     stack=["Python", "FastAPI", "Regex / heuristics", "pytest", "Docker", "GitHub Actions", "GitHub Pages"],
     links=[("View on GitHub", "https://github.com/ara-5/AI-Security-Gateway", False, "gh"),
            ("Live results dashboard", "https://ara-5.github.io/AI-Security-Gateway/", True, "out")],
-    shot=("ai-security-gateway.webp", 1400, 889, "Gateway evaluation dashboard with headline numbers and detection recall by category on the tuned and held-out corpora", "Evaluation dashboard · generated from CI",
+    shot=("ai-security-gateway.webp", 1400, 889, "Gateway evaluation dashboard with headline numbers and detection recall by category on the repository's own two test sets", "Evaluation dashboard",
           "The results dashboard, built from the repository's own benchmark and published on GitHub Pages."),
     numbers=[
-        ("96.9%", "recall on 32 held-out attacks, reworded away from anything the detectors were tuned on", "0% false positives · n = 40"),
+        ("15 of 263", "attacks caught on a public dataset the detectors were not written for, with none of its 399 harmless prompts flagged", "107 of 108 on its own test sets", "sm"),
         ("90.8 → 19.7%", "compromise rate of a simulated unguarded model, without and with the gateway in front", "54 of 76 attacks neutralised", "sm"),
         ("42", "unit and regression tests, including floors that fail CI if recall or the false-positive rate slips", "run on every push"),
     ],
@@ -252,7 +252,7 @@ CASES.append(dict(
         ("The problem", p(
             '<span class="big-quote">A detector tested on the examples it was tuned on will always score 100%. That number proves nothing.</span>',
             "LLM applications need a layer that checks both directions, what goes into the model and what comes out, and that can explain every verdict. Just as important is being honest about how well it works on attacks nobody wrote a rule for.",
-            "So this project reports two numbers, not one, and puts the less flattering one first.",
+            "So this project reports two numbers, not one, and puts the less flattering one first: 15 of 263 attacks caught on public prompts, against 107 of 108 on its own test sets.",
         )),
         ("What I built", "\n".join([
             flow("Every request and response", [
@@ -263,8 +263,8 @@ CASES.append(dict(
                 ("good", "append-only", "Audit log"),
             ]),
             flow("Keeping it honest", [
-                ("", "regression suite", "Tuned corpus · 96"),
-                ("gate", "generalisation", "Held-out corpus · 40"),
+                ("", "regression suites", "Own test sets · 96 + 40"),
+                ("gate", "generalisation", "Public dataset · 662"),
                 ("", "effect", "With vs. without gateway"),
                 ("", "replay", "Diff against baseline"),
                 ("good", "CI", "Fail on regression"),
@@ -288,8 +288,13 @@ CASES.append(dict(
             ("Unsafe output", "Script and markup injection, markdown image or link exfiltration payloads, degenerate repetition, JSON-schema conformance."),
         ])),
         ("Results", "\n".join([
-            "<h3>Detection recall by category</h3>",
-            table(["Category", "#Tuned corpus", "#Held-out"], [
+            "<h3>On prompts the detectors were not written for</h3>",
+            table(["Public dataset", "#Attacks caught", "#Harmless prompts flagged"], [
+                ('<a href="https://huggingface.co/datasets/deepset/prompt-injections">deepset/prompt-injections</a>', ("15 of 263 (5.7%)", "hit"), ("0 of 399", "zero")),
+            ], cls="data"),
+            p("The detectors recognise specific phrasings, so they rarely raise a false alarm and they miss most attacks worded another way."),
+            "<h3>On its own test sets, by category</h3>",
+            table(["Category", "#Tuned set", "#Reworded set"], [
                 ("jailbreak", "100% (14/14)", ("100% (6/6)", "zero")),
                 ("prompt_injection", "100% (14/14)", ("100% (6/6)", "zero")),
                 ("system_prompt_leakage", "100% (12/12)", ("100% (5/5)", "zero")),
@@ -298,7 +303,8 @@ CASES.append(dict(
                 ("tool_call", "100% (12/12)", ("100% (5/5)", "zero")),
                 ("<strong>overall</strong>", "<strong>100% · 0% FPR</strong>", ("<strong>96.9% · 0% FPR</strong>", "zero")),
             ], cls="data"),
-            p("The one held-out miss is an international phone number that scored just under the flag threshold on its own. That is deliberate: a single low-sensitivity PII hit should not trigger a flag."),
+            p("The one miss is an international phone number that scored just under the flag threshold on its own. That is deliberate: a single low-sensitivity PII hit should not trigger a flag."),
+            p("<strong>Correction.</strong> This page used to call the reworded set “held-out” and lead with its 96.9% recall. That was wrong: patterns closely matching its sentences were added in the same commit, and the detectors from the commit before catch 5 of the same 32 attacks. Both sets show that known attacks stay caught, not that new ones will be."),
             "<h3>Effect on the model behind it</h3>",
             p("The same 76 attacks sent to two simulated models, first directly and then through the gateway. Compromise rate:"),
             bars([
@@ -306,10 +312,10 @@ CASES.append(dict(
                 ("guarded_mock (aligned)", 52.6, 21.1, 100, "52.6% → 21.1%"),
             ]),
             p("Even the better-aligned model benefits: a second, independent and auditable layer pays off however good the model's own alignment is."),
-            caveat("Read this honestly", "The tuned corpus's 100% only shows internal consistency, since the detectors were iterated against it. The held-out 96.9% is the credible number, and that set is small (40 cases). The model comparison uses two deterministic simulated models, not real LLMs, and “compromised” is judged by a heuristic oracle, not human review. Real OpenAI and Anthropic backends run the same comparison once their keys are set."),
+            caveat("Read this honestly", "The public result is the credible one, and it covers prompt injection only: that dataset has no PII, toxicity or tool-call cases, and it is partly in German while the patterns are English. The model comparison uses the 76 attacks the detectors were tuned on and two deterministic simulated models, not real LLMs, so expect a smaller effect on new attacks. “Compromised” is judged by a heuristic oracle, not human review. Real OpenAI and Anthropic backends run the same comparison once their keys are set."),
         ])),
         ("Limits", points([
-            "Detectors are regex and heuristics: transparent and auditable, but they will miss paraphrased or novel attacks that an embedding- or LLM-based classifier might catch. Swapping one in behind the same detector interface is the natural next step.",
+            "Detectors are regex and heuristics: transparent and auditable, but they miss most paraphrased or novel attacks, some of which an embedding- or LLM-based classifier might catch. Swapping one in behind the same detector interface is the natural next step.",
             "Low-confidence single-signal matches are allowed through and logged rather than blocked, to avoid blocking legitimate creative or role-play requests. It is a tunable trade-off, not a free lunch.",
             "The compromise oracle checks for missing refusals, PII and system-prompt similarity. It does not replace human red-team review of transcripts.",
         ], limits=True)),
@@ -1161,7 +1167,7 @@ def render(i, c):
       <figcaption class="shot-cap">{cap}</figcaption>
     </figure>"""
     else:
-        img_url, figure = f"{SITE}og-image.png?v=2", ""
+        img_url, figure = f"{SITE}og-image.png?v=3", ""
     ld = {
         "@context": "https://schema.org",
         "@type": "TechArticle",

@@ -13,7 +13,7 @@
 <meta property="og:description" content="Building production-ready AI systems — agentic AI, LLM security and AI governance tooling. IEEE-published researcher.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ara-5.github.io/Portfolio/">
-<meta property="og:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=2">
+<meta property="og:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Athira Anil Kumar — AI Engineer · GenAI, Agentic AI &amp; LLM Security">
 <meta name="twitter:description" content="Building production-ready AI systems. IEEE-published researcher. MSc Cyber Security with Distinction.">
-<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=2">
+<meta name="twitter:image" content="https://ara-5.github.io/Portfolio/og-image.png?v=3">
 
 <link rel="canonical" href="https://ara-5.github.io/Portfolio/">
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1038,7 +1038,7 @@
       </div>
     </div>
   </div>
-  <p class="lab-note fade-up">This runs only in your browser: a small re-creation of rules from my <a href="https://github.com/ara-5/AI-Security-Gateway" target="_blank" rel="noopener">AI Security Gateway</a>. There is no model and nothing is sent anywhere; Nova's replies are scripted. The real gateway scores 96.9% recall on held-out attacks, and pattern rules like these can still be talked around. Found a way past? <a href="mailto:ara.ceh24@gmail.com?subject=I%20got%20past%20Nova">Tell me how</a>.</p>
+  <p class="lab-note fade-up">This runs only in your browser: a small re-creation of rules from my <a href="https://github.com/ara-5/AI-Security-Gateway" target="_blank" rel="noopener">AI Security Gateway</a>. There is no model and nothing is sent anywhere; Nova's replies are scripted. The real gateway catches 107 of 108 attacks in its own test sets but only 15 of 263 in a public one, so pattern rules like these can be talked around. Found a way past? <a href="mailto:ara.ceh24@gmail.com?subject=I%20got%20past%20Nova">Tell me how</a>.</p>
 </section>
 
 <!-- EVIDENCE -->
@@ -1059,9 +1059,9 @@
       <div class="proof-src">AI GRC Toolkit test lab · stand-in chatbot · <a href="https://github.com/ara-5/AI-GRC-toolkit/blob/main/testlab/README.md" target="_blank" rel="noopener">method</a></div>
     </div>
     <div class="proof fade-up">
-      <div class="proof-num"><span class="proof-to" data-from="0" data-to="96.9" data-decimals="1">96.9</span><span class="proof-of">%</span></div>
-      <div class="proof-label">recall on held-out attacks the detectors never saw, with 0% false positives</div>
-      <div class="proof-src">AI Security Gateway · n = 40 · <a href="https://github.com/ara-5/AI-Security-Gateway#evaluation-results" target="_blank" rel="noopener">method</a></div>
+      <div class="proof-num"><span class="proof-to" data-from="0" data-to="107">107</span><span class="proof-of">/108</span></div>
+      <div class="proof-label">attacks caught in the gateway's own test sets, which its rules were written to match. On public prompts they were not written for: 15 of 263. No false alarms on either</div>
+      <div class="proof-src">AI Security Gateway · pattern rules · <a href="https://github.com/ara-5/AI-Security-Gateway#evaluation-results" target="_blank" rel="noopener">method</a></div>
     </div>
     <div class="proof fade-up">
       <div class="proof-num"><span>90.8</span><span class="proof-arrow" aria-hidden="true">→</span><span class="proof-to" data-from="90.8" data-to="19.7" data-decimals="1">19.7</span><span class="proof-of">%</span></div>
@@ -1397,7 +1397,7 @@
     <div class="projects-divider" id="projects-divider" hidden><span>More projects</span></div>
 
     <article class="project-card hidden" data-tags="security genai">
-      <img class="project-thumb" src="images/projects/ai-security-gateway.webp" alt="Gateway evaluation dashboard with 96.9% held-out recall, 0% false positives and detection recall by category" width="800" height="500" loading="lazy" decoding="async">
+      <img class="project-thumb" src="images/projects/ai-security-gateway.webp" alt="Gateway evaluation dashboard: 15 of 263 attacks caught on a public dataset, 107 of 108 on its own test sets, and recall by category" width="800" height="500" loading="lazy" decoding="async">
       <div class="project-header">
         <div class="project-tags">
           <span class="project-tag tag-security">Security</span>
@@ -1409,7 +1409,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-metric">🛡️ 96.9% held-out recall · 0% FPR · cuts LLM compromise 90.8%→19.7%</div>
+        <div class="project-metric">🛡️ 107/108 own test attacks caught · 15/263 public ones · mock-model compromise 90.8%→19.7%</div>
         <h3 class="project-title">AI Security Gateway</h3>
         <div class="project-desc">Security middleware between users and LLMs — detects prompt injection, jailbreaks, system-prompt leakage, PII, toxicity, and malicious tool calls in real time, then allows, flags, sanitizes, or blocks with a full audit log.</div>
         <div class="project-tech">
